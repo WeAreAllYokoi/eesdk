@@ -1,0 +1,1911 @@
+{
+ "formatVersion": 1,
+ "bucket": "B",
+ "about": "Each bucket-B (settings) feature with the include/config options that control it and how a mod selects them through game.Config. Statuses come from config-inventory.json (dynamic: selectable at run time). Built from the source and checked against the inventory; a feature becomes qualified after its group has a live smoke run (docs/admg101-recipe38-replan.md).",
+ "features": [
+  {
+   "key": "battle-types/double-wild-battles",
+   "options": [
+    "WE_DOUBLE_WILD_CHANCE",
+    "WE_DOUBLE_WILD_REQUIRE_2_MONS",
+    "WE_FLAG_FORCE_DOUBLE_WILD",
+    "WE_WILD_NATURAL_ENEMIES"
+   ],
+   "statuses": {
+    "WE_DOUBLE_WILD_CHANCE": "dynamic",
+    "WE_DOUBLE_WILD_REQUIRE_2_MONS": "dynamic",
+    "WE_FLAG_FORCE_DOUBLE_WILD": "dynamic",
+    "WE_WILD_NATURAL_ENEMIES": "dynamic"
+   },
+   "how": "game.Config.Configure(\"WE_DOUBLE_WILD_CHANCE\", percent) for random wild doubles, or ConfigureNamed(\"WE_FLAG_FORCE_DOUBLE_WILD\", \"TRUE\") to bind the reserved flag and set it from script to force doubles.",
+   "confidence": "high",
+   "notes": "WE_WILD_NATURAL_ENEMIES only changes behaviour inside wild doubles (Zangoose vs Seviper); it does not enable them."
+  },
+  {
+   "key": "battle-types/inverse-battles",
+   "options": [
+    "B_FLAG_INVERSE_BATTLE"
+   ],
+   "statuses": {
+    "B_FLAG_INVERSE_BATTLE": "dynamic"
+   },
+   "how": "game.Config.ConfigureNamed(\"B_FLAG_INVERSE_BATTLE\", \"TRUE\") binds the reserved flag; setting that flag makes the next battles inverse.",
+   "confidence": "high",
+   "notes": ""
+  },
+  {
+   "key": "battle-types/sky-battles",
+   "options": [
+    "B_FLAG_SKY_BATTLE",
+    "B_VAR_SKY_BATTLE",
+    "B_SKY_BATTLE_STRICT_ELIGIBILITY"
+   ],
+   "statuses": {
+    "B_FLAG_SKY_BATTLE": "dynamic",
+    "B_VAR_SKY_BATTLE": "dynamic",
+    "B_SKY_BATTLE_STRICT_ELIGIBILITY": "dynamic"
+   },
+   "how": "game.Config.ConfigureNamed(\"B_FLAG_SKY_BATTLE\", \"TRUE\") and (\"B_VAR_SKY_BATTLE\", \"TRUE\") bind the reserved flag/var for scripted Sky Battles; ConfigureNamed(\"B_SKY_BATTLE_STRICT_ELIGIBILITY\", \"TRUE\") selects the XY eligibility list.",
+   "confidence": "high",
+   "notes": "B_SKY_BATTLE_STRICT_ELIGIBILITY is a data-route option (measured species_info rows)."
+  },
+  {
+   "key": "battle-mechanics/critical-capture",
+   "options": [
+    "B_CRITICAL_CAPTURE",
+    "B_CRITICAL_CAPTURE_LOCAL_DEX",
+    "B_CRITICAL_CAPTURE_IF_OWNED",
+    "B_CATCHING_CHARM_BOOST",
+    "OW_ALLOW_CRITICAL_CAPTURE_SAFARI"
+   ],
+   "statuses": {
+    "B_CRITICAL_CAPTURE": "dynamic",
+    "B_CRITICAL_CAPTURE_LOCAL_DEX": "dynamic",
+    "B_CRITICAL_CAPTURE_IF_OWNED": "dynamic",
+    "B_CATCHING_CHARM_BOOST": "dynamic",
+    "OW_ALLOW_CRITICAL_CAPTURE_SAFARI": "dynamic"
+   },
+   "how": "game.Config.ConfigureNamed(\"B_CRITICAL_CAPTURE\", \"TRUE\"/\"FALSE\") toggles it; three more tune the odds and the Gen9 owned-species rule, and OW_ALLOW_CRITICAL_CAPTURE_SAFARI allows it in the Safari Zone.",
+   "confidence": "high",
+   "notes": ""
+  },
+  {
+   "key": "battle-mechanics/poke-ball-quick-menu",
+   "options": [
+    "B_LAST_USED_BALL",
+    "B_LAST_USED_BALL_BUTTON",
+    "B_LAST_USED_BALL_CYCLE"
+   ],
+   "statuses": {
+    "B_LAST_USED_BALL": "dynamic",
+    "B_LAST_USED_BALL_BUTTON": "dynamic",
+    "B_LAST_USED_BALL_CYCLE": "dynamic"
+   },
+   "how": "game.Config.ConfigureNamed(\"B_LAST_USED_BALL\", \"TRUE\") enables the last-used-Ball shortcut; B_LAST_USED_BALL_BUTTON and B_LAST_USED_BALL_CYCLE set the button and D-Pad cycling.",
+   "confidence": "high",
+   "notes": ""
+  },
+  {
+   "key": "battle-mechanics/battle-info-screen",
+   "options": [
+    "B_INFO_ENABLED",
+    "B_BATTLE_INFO_BUTTON",
+    "B_INFO_ALWAYS_SHOW_ACCURATE_DURATION",
+    "B_INFO_OPPOSING_INFORMATION",
+    "B_INFO_SHOW_TRAINER_NAMES"
+   ],
+   "statuses": {
+    "B_INFO_ENABLED": "dynamic",
+    "B_BATTLE_INFO_BUTTON": "dynamic-except-build-checks",
+    "B_INFO_ALWAYS_SHOW_ACCURATE_DURATION": "dynamic",
+    "B_INFO_OPPOSING_INFORMATION": "dynamic",
+    "B_INFO_SHOW_TRAINER_NAMES": "dynamic"
+   },
+   "how": "game.Config.ConfigureNamed(\"B_INFO_ENABLED\", \"TRUE\"/\"FALSE\") turns the battle info screen on or off; the others choose its button and what it shows.",
+   "confidence": "medium",
+   "notes": ""
+  },
+  {
+   "key": "battle-mechanics/weather-indicator",
+   "options": [
+    "B_SHOW_WEATHER_INDICATOR",
+    "B_INSTANT_WEATHER_INDICATORS"
+   ],
+   "statuses": {
+    "B_SHOW_WEATHER_INDICATOR": "dynamic",
+    "B_INSTANT_WEATHER_INDICATORS": "dynamic"
+   },
+   "how": "game.Config.ConfigureNamed(\"B_SHOW_WEATHER_INDICATOR\", \"TRUE\"/\"FALSE\"); B_INSTANT_WEATHER_INDICATORS shows it without the slide.",
+   "confidence": "medium",
+   "notes": ""
+  },
+  {
+   "key": "battle-mechanics/move-description-menu",
+   "options": [
+    "B_SHOW_MOVE_DESCRIPTION",
+    "B_MOVE_DESCRIPTION_BUTTON"
+   ],
+   "statuses": {
+    "B_SHOW_MOVE_DESCRIPTION": "dynamic",
+    "B_MOVE_DESCRIPTION_BUTTON": "dynamic"
+   },
+   "how": "game.Config.ConfigureNamed(\"B_SHOW_MOVE_DESCRIPTION\", \"TRUE\"); B_MOVE_DESCRIPTION_BUTTON picks the button (must differ from B_LAST_USED_BALL_BUTTON).",
+   "confidence": "high",
+   "notes": ""
+  },
+  {
+   "key": "battle-mechanics/badge-stat-boosts",
+   "options": [
+    "B_BADGE_BOOST",
+    "B_FLAG_BADGE_BOOST_ATTACK",
+    "B_FLAG_BADGE_BOOST_DEFENSE",
+    "B_FLAG_BADGE_BOOST_SPEED",
+    "B_FLAG_BADGE_BOOST_SPATK",
+    "B_FLAG_BADGE_BOOST_SPDEF"
+   ],
+   "statuses": {
+    "B_BADGE_BOOST": "dynamic",
+    "B_FLAG_BADGE_BOOST_ATTACK": "dynamic",
+    "B_FLAG_BADGE_BOOST_DEFENSE": "dynamic",
+    "B_FLAG_BADGE_BOOST_SPEED": "dynamic",
+    "B_FLAG_BADGE_BOOST_SPATK": "dynamic",
+    "B_FLAG_BADGE_BOOST_SPDEF": "dynamic"
+   },
+   "how": "game.Config.ConfigureNamed(\"B_BADGE_BOOST\", \"GEN_3\") restores badge boosts (GEN_4+ removes them); the B_FLAG_BADGE_BOOST_* bindings choose which flags grant each stat.",
+   "confidence": "high",
+   "notes": "Badge-boost flag bindings default to the badge flags (patch 0059 reservation)."
+  },
+  {
+   "key": "battle-mechanics/obedience-rules",
+   "options": [
+    "B_OBEDIENCE_MECHANICS"
+   ],
+   "statuses": {
+    "B_OBEDIENCE_MECHANICS": "dynamic"
+   },
+   "how": "game.Config.ConfigureNamed(\"B_OBEDIENCE_MECHANICS\", \"GEN_x\") selects the obedience rule set (GEN_8+ also applies level limits to non-outsider Pokemon).",
+   "confidence": "high",
+   "notes": "Base Gen3 badge obedience is always present; the option selects the extended PLA-style rule."
+  },
+  {
+   "key": "battle-mechanics/affection-battle-effects",
+   "options": [
+    "B_AFFECTION_MECHANICS"
+   ],
+   "statuses": {
+    "B_AFFECTION_MECHANICS": "dynamic"
+   },
+   "how": "game.Config.ConfigureNamed(\"B_AFFECTION_MECHANICS\", \"TRUE\"/\"FALSE\").",
+   "confidence": "high",
+   "notes": "B_FRIENDSHIP_BOOST (LGPE friendship stat boost) is a separate, related option not mapped here."
+  },
+  {
+   "key": "battle-mechanics/replace-a-party-member-after-catching",
+   "options": [
+    "B_CATCH_SWAP_INTO_PARTY",
+    "B_CATCH_SWAP_CHECK_HMS"
+   ],
+   "statuses": {
+    "B_CATCH_SWAP_INTO_PARTY": "dynamic",
+    "B_CATCH_SWAP_CHECK_HMS": "dynamic"
+   },
+   "how": "game.Config.ConfigureNamed(\"B_CATCH_SWAP_INTO_PARTY\", \"GEN_7\") or later enables the swap prompt; B_CATCH_SWAP_CHECK_HMS blocks boxing HM users.",
+   "confidence": "high",
+   "notes": ""
+  },
+  {
+   "key": "battle-mechanics/move-effectiveness-display",
+   "options": [
+    "B_SHOW_EFFECTIVENESS"
+   ],
+   "statuses": {
+    "B_SHOW_EFFECTIVENESS": "dynamic"
+   },
+   "how": "game.Config.ConfigureNamed(\"B_SHOW_EFFECTIVENESS\", \"SHOW_EFFECTIVENESS_ALWAYS\"/\"_SEEN\"/\"_CAUGHT\"/\"_NEVER\").",
+   "confidence": "high",
+   "notes": ""
+  },
+  {
+   "key": "battle-mechanics/whiteout-money-calculation",
+   "options": [
+    "B_WHITEOUT_MONEY"
+   ],
+   "statuses": {
+    "B_WHITEOUT_MONEY": "dynamic"
+   },
+   "how": "game.Config.ConfigureNamed(\"B_WHITEOUT_MONEY\", \"GEN_3\") for half money, GEN_4+ for the badge-based amount.",
+   "confidence": "high",
+   "notes": "Battle-script .if blocks were converted to jumpifgenconfiglowerthan (patch 0048)."
+  },
+  {
+   "key": "battle-mechanics/battle-shadows",
+   "options": [
+    "B_ENEMY_MON_SHADOW_STYLE"
+   ],
+   "statuses": {
+    "B_ENEMY_MON_SHADOW_STYLE": "dynamic"
+   },
+   "how": "game.Config.ConfigureNamed(\"B_ENEMY_MON_SHADOW_STYLE\", \"GEN_4\")+ draws Gen4-style shadows under all opposing Pokemon; GEN_3 keeps the vanilla levitating-only shadow.",
+   "confidence": "high",
+   "notes": "P_GBA_STYLE_SPECIES_GFX disables this style per its comment."
+  },
+  {
+   "key": "battle-mechanics/catch-a-defeated-wild-pokemon",
+   "options": [
+    "B_FLAG_VICTORY_CATCH_RANDOM",
+    "B_FLAG_VICTORY_CATCH_GUARANTEED"
+   ],
+   "statuses": {
+    "B_FLAG_VICTORY_CATCH_RANDOM": "dynamic",
+    "B_FLAG_VICTORY_CATCH_GUARANTEED": "dynamic"
+   },
+   "how": "game.Config.ConfigureNamed(\"B_FLAG_VICTORY_CATCH_RANDOM\" or \"B_FLAG_VICTORY_CATCH_GUARANTEED\", \"TRUE\") binds the reserved flag; a script sets it before the encounter.",
+   "confidence": "high",
+   "notes": ""
+  },
+  {
+   "key": "calculations/damage-calculation",
+   "options": [
+    "B_CRIT_CHANCE",
+    "B_CRIT_MULTIPLIER",
+    "B_BURN_DAMAGE",
+    "B_BURN_FACADE_DMG",
+    "B_BINDING_DAMAGE",
+    "B_PSYWAVE_DMG",
+    "B_PAYBACK_SWITCH_BOOST",
+    "B_HIDDEN_POWER_DMG",
+    "B_ROUGH_SKIN_DMG",
+    "B_KNOCK_OFF_DMG",
+    "B_SPORT_DMG_REDUCTION",
+    "B_EXPLOSION_DEFENSE",
+    "B_PARENTAL_BOND_DMG",
+    "B_MULTIPLE_TARGETS_DMG",
+    "B_STRUGGLE_RECOIL",
+    "B_RETURN_FRUSTRATION_DMG",
+    "B_UPDATED_TYPE_MATCHUPS",
+    "B_PHYSICAL_SPECIAL_SPLIT",
+    "B_TERRAIN_TYPE_BOOST",
+    "B_ATE_MULTIPLIER",
+    "B_SOUL_DEW_BOOST",
+    "B_LIGHT_BALL_ATTACK_BOOST",
+    "B_SANDSTORM_SPDEF_BOOST",
+    "I_TYPE_BOOST_POWER",
+    "I_GEM_BOOST_POWER"
+   ],
+   "statuses": {
+    "B_CRIT_CHANCE": "dynamic",
+    "B_CRIT_MULTIPLIER": "dynamic",
+    "B_BURN_DAMAGE": "dynamic",
+    "B_BURN_FACADE_DMG": "dynamic",
+    "B_BINDING_DAMAGE": "dynamic",
+    "B_PSYWAVE_DMG": "dynamic",
+    "B_PAYBACK_SWITCH_BOOST": "dynamic",
+    "B_HIDDEN_POWER_DMG": "dynamic",
+    "B_ROUGH_SKIN_DMG": "dynamic",
+    "B_KNOCK_OFF_DMG": "dynamic",
+    "B_SPORT_DMG_REDUCTION": "dynamic",
+    "B_EXPLOSION_DEFENSE": "dynamic",
+    "B_PARENTAL_BOND_DMG": "dynamic",
+    "B_MULTIPLE_TARGETS_DMG": "dynamic",
+    "B_STRUGGLE_RECOIL": "dynamic",
+    "B_RETURN_FRUSTRATION_DMG": "dynamic",
+    "B_UPDATED_TYPE_MATCHUPS": "dynamic",
+    "B_PHYSICAL_SPECIAL_SPLIT": "dynamic",
+    "B_TERRAIN_TYPE_BOOST": "dynamic",
+    "B_ATE_MULTIPLIER": "dynamic",
+    "B_SOUL_DEW_BOOST": "dynamic",
+    "B_LIGHT_BALL_ATTACK_BOOST": "dynamic",
+    "B_SANDSTORM_SPDEF_BOOST": "dynamic",
+    "I_TYPE_BOOST_POWER": "dynamic",
+    "I_GEM_BOOST_POWER": "dynamic"
+   },
+   "how": "No single switch: each generation-dependent damage rule is its own option, set with ConfigureNamed(\"<option>\", \"GEN_x\").",
+   "confidence": "medium",
+   "notes": "Representative set of damage-formula options; B_UPDATED_TYPE_MATCHUPS is refused (type chart is baked data), so the type-chart part of damage is not selectable. Non-dynamic: B_UPDATED_TYPE_MATCHUPS=refused."
+  },
+  {
+   "key": "calculations/experience-calculation",
+   "options": [
+    "B_EXP_CATCH",
+    "B_TRAINER_EXP_MULTIPLIER",
+    "B_SPLIT_EXP",
+    "B_SCALED_EXP",
+    "B_UNEVOLVED_EXP_MULTIPLIER",
+    "I_EXP_SHARE_ITEM",
+    "I_EXP_SHARE_FLAG"
+   ],
+   "statuses": {
+    "B_EXP_CATCH": "dynamic",
+    "B_TRAINER_EXP_MULTIPLIER": "dynamic",
+    "B_SPLIT_EXP": "dynamic",
+    "B_SCALED_EXP": "dynamic",
+    "B_UNEVOLVED_EXP_MULTIPLIER": "dynamic",
+    "I_EXP_SHARE_ITEM": "dynamic-except-build-checks",
+    "I_EXP_SHARE_FLAG": "dynamic-except-build-checks"
+   },
+   "how": "game.Config.ConfigureNamed each rule (\"B_SCALED_EXP\", \"GEN_5\"; \"B_SPLIT_EXP\", \"GEN_5\"; ...); Exp. Share mode via I_EXP_SHARE_ITEM and its flag binding I_EXP_SHARE_FLAG.",
+   "confidence": "high",
+   "notes": "Prior map also listed B_LEVEL_UP_NOTIFICATION (message only, not a calculation) - left out. P_UPDATED_EXP_YIELDS (species data) also affects yields but is a species-data option."
+  },
+  {
+   "key": "calculations/recalculate-speed-during-a-turn",
+   "options": [
+    "B_RECALC_TURN_AFTER_ACTIONS",
+    "B_MEGA_EVO_TURN_ORDER"
+   ],
+   "statuses": {
+    "B_RECALC_TURN_AFTER_ACTIONS": "dynamic",
+    "B_MEGA_EVO_TURN_ORDER": "dynamic"
+   },
+   "how": "game.Config.ConfigureNamed(\"B_RECALC_TURN_AFTER_ACTIONS\", \"GEN_8\")+ enables dynamic speed; B_MEGA_EVO_TURN_ORDER covers the Mega speed case.",
+   "confidence": "high",
+   "notes": ""
+  },
+  {
+   "key": "calculations/recalculate-stats-and-effort-values-after-battle",
+   "options": [
+    "B_RECALCULATE_STATS"
+   ],
+   "statuses": {
+    "B_RECALCULATE_STATS": "dynamic"
+   },
+   "how": "game.Config.ConfigureNamed(\"B_RECALCULATE_STATS\", \"GEN_5\")+ recalculates stats at end of battle.",
+   "confidence": "high",
+   "notes": ""
+  },
+  {
+   "key": "calculations/effort-value-gains-at-level-100",
+   "options": [
+    "B_MAX_LEVEL_EV_GAINS"
+   ],
+   "statuses": {
+    "B_MAX_LEVEL_EV_GAINS": "dynamic"
+   },
+   "how": "game.Config.ConfigureNamed(\"B_MAX_LEVEL_EV_GAINS\", \"GEN_5\")+ lets level-100 Pokemon gain EVs.",
+   "confidence": "high",
+   "notes": ""
+  },
+  {
+   "key": "calculations/generation-specific-formulas",
+   "options": [
+    "B_CRIT_CHANCE",
+    "B_CRIT_MULTIPLIER",
+    "B_PARALYSIS_SPEED",
+    "B_CONFUSION_SELF_DMG_CHANCE",
+    "B_MULTI_HIT_CHANCE",
+    "B_WHITEOUT_MONEY",
+    "B_LIGHT_BALL_ATTACK_BOOST",
+    "B_PARALYSIS_CHANCE",
+    "B_EXP_CATCH",
+    "B_TRAINER_EXP_MULTIPLIER",
+    "B_SPLIT_EXP",
+    "B_SCALED_EXP",
+    "B_UNEVOLVED_EXP_MULTIPLIER",
+    "B_LEVEL_UP_NOTIFICATION",
+    "B_BADGE_BOOST",
+    "B_MAX_LEVEL_EV_GAINS",
+    "B_RECALCULATE_STATS",
+    "B_BURN_DAMAGE",
+    "B_BURN_FACADE_DMG",
+    "B_BINDING_DAMAGE",
+    "B_PSYWAVE_DMG",
+    "B_PAYBACK_SWITCH_BOOST",
+    "B_HIDDEN_POWER_DMG",
+    "B_ROUGH_SKIN_DMG",
+    "B_KNOCK_OFF_DMG",
+    "B_SPORT_DMG_REDUCTION",
+    "B_EXPLOSION_DEFENSE",
+    "B_PARENTAL_BOND_DMG",
+    "B_MULTIPLE_TARGETS_DMG",
+    "B_STRUGGLE_RECOIL",
+    "B_RETURN_FRUSTRATION_DMG",
+    "B_GHOSTS_ESCAPE",
+    "B_PARALYZE_ELECTRIC",
+    "B_POWDER_GRASS",
+    "B_UPDATED_TYPE_MATCHUPS",
+    "B_PRANKSTER_DARK_TYPES",
+    "B_SHEER_COLD_IMMUNITY",
+    "B_ROOST_PURE_FLYING",
+    "B_STATUS_TYPE_IMMUNITY",
+    "B_FIXED_DMG_IGNORES_TYPE",
+    "B_BINDING_TURNS",
+    "B_UPROAR_TURNS",
+    "B_UPROAR_IGNORE_SOUNDPROOF",
+    "B_DISABLE_TURNS",
+    "B_TAILWIND_TURNS",
+    "B_SLEEP_TURNS",
+    "B_TAUNT_TURNS",
+    "B_ENCORE_TURNS",
+    "B_SPORT_TURNS",
+    "B_MEGA_EVO_TURN_ORDER",
+    "B_RECALC_TURN_AFTER_ACTIONS",
+    "B_FAINT_SWITCH_IN",
+    "B_FREEZE_TURNS",
+    "B_UPDATED_MOVE_DATA",
+    "B_UPDATED_MOVE_TYPES",
+    "B_UPDATED_MOVE_FLAGS",
+    "B_PHYSICAL_SPECIAL_SPLIT",
+    "B_RECOIL_IF_MISS_DMG",
+    "B_KLUTZ_FLING_INTERACTION",
+    "B_UPDATED_CONVERSION",
+    "B_UPDATED_CONVERSION_2",
+    "B_PP_REDUCED_BY_SPITE",
+    "B_HIDDEN_POWER_COUNTER",
+    "B_MODERN_TRICK_CHOICE_LOCK",
+    "B_PROTECT_FAILURE_RATE",
+    "B_UPDATED_ABILITY_DATA",
+    "B_TOXIC_NEVER_MISS",
+    "B_MINIMIZE_DMG_ACC",
+    "B_BLIZZARD_HAIL",
+    "B_SHEER_COLD_ACC",
+    "B_FELL_STINGER_STAT_RAISE",
+    "B_KINGS_SHIELD_LOWER_ATK",
+    "B_SPEED_BUFFING_RAPID_SPIN",
+    "B_CHARGE_SPDEF_RAISE",
+    "B_MINIMIZE_EVASION",
+    "B_GROWTH_STAT_RAISE",
+    "B_FOCUS_ENERGY_CRIT_RATIO",
+    "B_PSYCH_UP_CRIT_RATIO",
+    "B_INCINERATE_GEMS",
+    "B_CAN_SPITE_FAIL",
+    "B_CRASH_IF_TARGET_IMMUNE",
+    "B_MEMENTO_FAIL",
+    "B_PARTING_SHOT_SWITCH",
+    "B_BATON_PASS_TRAPPING",
+    "B_GLARE_GHOST",
+    "B_SKILL_SWAP",
+    "B_BRICK_BREAK",
+    "B_WISH_HP_SOURCE",
+    "B_RAMPAGE_CONFUSION",
+    "B_HEAL_BLOCKING",
+    "B_ROOTED_GROUNDING",
+    "B_METRONOME_MOVES",
+    "B_TELEPORT_BEHAVIOR",
+    "B_BEAT_UP",
+    "B_DARK_VOID_FAIL",
+    "B_HIT_THAW",
+    "B_HEALING_WISH_SWITCH",
+    "B_DEFOG_EFFECT_CLEARING",
+    "B_HAZE_FOCUS_ENERGY",
+    "B_AUTOTOMIZE_FORM_CHANGE",
+    "B_STOCKPILE_RAISES_DEFS",
+    "B_TRANSFORM_SEMI_INV_FAIL",
+    "B_TRANSFORM_TARGET_FAIL",
+    "B_TRANSFORM_USER_FAIL",
+    "B_TRANSFORM_SUBSTITUTE_FAIL",
+    "B_TRANSFORM_SHINY",
+    "B_TRANSFORM_BATTLE_REWARDS",
+    "B_TRANSFORM_CATCH_RATE",
+    "B_TRANSFORM_FORM_CHANGES",
+    "B_WIDE_GUARD",
+    "B_QUICK_GUARD",
+    "B_IMPRISON",
+    "B_TAUNT_ME_FIRST",
+    "B_ALLY_SWITCH_FAIL_CHANCE",
+    "B_SKETCH_BANS",
+    "B_KNOCK_OFF_REMOVAL",
+    "B_HEAL_BELL_SOUNDPROOF",
+    "B_CHARGE",
+    "B_POWDER_STATUS_HEAVY_RAIN",
+    "B_AFTER_YOU_TURN_ORDER",
+    "B_QUASH_TURN_ORDER",
+    "B_DESTINY_BOND_FAIL",
+    "B_FORESIGHT_FAIL",
+    "B_MIRACLE_EYE_FAIL",
+    "B_PURSUIT_TARGET",
+    "B_SKIP_RECHARGE",
+    "B_ENCORE_TARGET",
+    "B_TIME_OF_DAY_HEALING_MOVES",
+    "B_DREAM_EATER_LIQUID_OOZE",
+    "B_DREAM_EATER_SUBSTITUTE",
+    "B_SNATCH",
+    "B_FOCUS_PUNCH_FAILURE",
+    "B_COUNTER_MIRROR_COAT_ALLY",
+    "B_COUNTER_TRY_HIT_PARTNER",
+    "B_RAGE_BUILDS",
+    "B_CHECK_USER_FAILURE",
+    "B_ABSORB_MESSAGE",
+    "B_UPROAR",
+    "B_FIRST_TURN_MOVE",
+    "B_SALT_CURE_DAMAGE",
+    "B_BELCH_SELECTABLE",
+    "B_STUFF_CHEEKS_SELECTABLE",
+    "B_SPIT_UP_SELECTABLE",
+    "B_MOVES_THAT_REMOVE_TYPE",
+    "B_LAST_RESORT_SELECTABLE",
+    "B_FAINT_MOVE_EFFECT_TIMING",
+    "B_ENCORE_PRIORITY",
+    "B_RAGE_FIST",
+    "B_MOVE_EFFECTS_BEFORE_MOVES",
+    "B_GALE_WINGS",
+    "B_STANCE_CHANGE_FAIL",
+    "B_SHADOW_TAG_ESCAPE",
+    "B_MOODY_ACC_EVASION",
+    "B_FLASH_FIRE_FROZEN",
+    "B_SYNCHRONIZE_TOXIC",
+    "B_UPDATED_INTIMIDATE",
+    "B_OBLIVIOUS_TAUNT",
+    "B_STURDY",
+    "B_PLUS_MINUS_INTERACTION",
+    "B_WEATHER_FORMS",
+    "B_SYMBIOSIS_GEMS",
+    "B_REDIRECT_ABILITY_IMMUNITY",
+    "B_REDIRECT_ABILITY_ALLIES",
+    "B_LEAF_GUARD_PREVENTS_REST",
+    "B_TRANSISTOR_BOOST",
+    "B_ILLUMINATE_EFFECT",
+    "B_WEAK_ARMOR_SPEED",
+    "B_PROTEAN_LIBERO",
+    "B_INTREPID_SWORD",
+    "B_DAUNTLESS_SHIELD",
+    "B_DISGUISE_HP_LOSS",
+    "B_ABILITY_TRIGGER_CHANCE",
+    "B_PICKUP_WILD",
+    "B_MAGIC_GUARD",
+    "B_BATTLE_BOND",
+    "B_ATE_MULTIPLIER",
+    "B_DEFIANT_STICKY_WEB",
+    "B_MIRROR_ARMOR_STICKY_WEB",
+    "B_POWDER_OVERCOAT",
+    "B_INFILTRATOR_SUBSTITUTE",
+    "B_DANCER_ORDER",
+    "B_UNSEEN_FIST_PIERCING_DRILL",
+    "B_CONFUSE_BERRIES_HEAL",
+    "B_X_ITEMS_BUFF",
+    "B_MENTAL_HERB",
+    "B_RETURN_STOLEN_NPC_ITEMS",
+    "B_STEAL_WILD_ITEMS",
+    "B_RESTORE_HELD_BATTLE_ITEMS",
+    "B_SOUL_DEW_BOOST",
+    "B_NET_BALL_MODIFIER",
+    "B_DIVE_BALL_MODIFIER",
+    "B_NEST_BALL_MODIFIER",
+    "B_REPEAT_BALL_MODIFIER",
+    "B_TIMER_BALL_MODIFIER",
+    "B_DUSK_BALL_MODIFIER",
+    "B_QUICK_BALL_MODIFIER",
+    "B_LURE_BALL_MODIFIER",
+    "B_HEAVY_BALL_MODIFIER",
+    "B_DREAM_BALL_MODIFIER",
+    "B_FRIEND_BALL_MODIFIER",
+    "B_SERENE_GRACE_BOOST",
+    "B_IRON_BALL",
+    "B_ABILITY_WEATHER",
+    "B_SANDSTORM_SPDEF_BOOST",
+    "B_SANDSTORM_SOLAR_BEAM",
+    "B_OVERWORLD_FOG",
+    "B_OVERWORLD_SNOW",
+    "B_SNOW_WARNING",
+    "B_OVERWORLD_WEATHER_OVERRIDE",
+    "B_TERRAIN_TYPE_BOOST",
+    "B_SECRET_POWER_EFFECT",
+    "B_SECRET_POWER_ANIMATION",
+    "B_NATURE_POWER_MOVES",
+    "B_CAMOUFLAGE_TYPES",
+    "B_HPBAR_COLOR_THRESHOLD",
+    "B_SEMI_INVULNERABLE_CATCH",
+    "B_INCAPACITATED_CATCH_BONUS",
+    "B_LOW_LEVEL_CATCH_BONUS",
+    "B_MISSING_BADGE_CATCH_MALUS",
+    "B_CRITICAL_CAPTURE_IF_OWNED",
+    "B_CATCH_SWAP_INTO_PARTY",
+    "B_MULTI_BATTLE_WHITEOUT",
+    "B_EVOLUTION_AFTER_WHITEOUT",
+    "B_TRAINER_CLASS_POKE_BALLS",
+    "B_OBEDIENCE_MECHANICS",
+    "B_TOXIC_REVERSAL",
+    "B_TRY_CATCH_TRAINER_BALL",
+    "B_ENEMY_THROW_BALLS",
+    "B_ENEMY_THROW_BALLS_SOUND",
+    "B_PLAYER_THROW_BALLS_SOUND",
+    "B_ENEMY_MON_SHADOW_STYLE",
+    "B_MOVE_REARRANGEMENT_IN_BATTLE",
+    "B_EMERGENCY_EXIT",
+    "B_FAINTING_KEEPS_FORM",
+    "B_HP_RESTORATION_ROUNDING",
+    "B_PRESSURE_ALLIES",
+    "B_QUEUED_SWITCH_TIMINGS",
+    "B_RUN_AWAY",
+    "B_SHEER_FORCE_TIMING",
+    "B_TRUANT"
+   ],
+   "statuses": {
+    "B_CRIT_CHANCE": "dynamic",
+    "B_CRIT_MULTIPLIER": "dynamic",
+    "B_PARALYSIS_SPEED": "dynamic",
+    "B_CONFUSION_SELF_DMG_CHANCE": "dynamic",
+    "B_MULTI_HIT_CHANCE": "dynamic",
+    "B_WHITEOUT_MONEY": "dynamic",
+    "B_LIGHT_BALL_ATTACK_BOOST": "dynamic",
+    "B_PARALYSIS_CHANCE": "dynamic",
+    "B_EXP_CATCH": "dynamic",
+    "B_TRAINER_EXP_MULTIPLIER": "dynamic",
+    "B_SPLIT_EXP": "dynamic",
+    "B_SCALED_EXP": "dynamic",
+    "B_UNEVOLVED_EXP_MULTIPLIER": "dynamic",
+    "B_LEVEL_UP_NOTIFICATION": "dynamic",
+    "B_BADGE_BOOST": "dynamic",
+    "B_MAX_LEVEL_EV_GAINS": "dynamic",
+    "B_RECALCULATE_STATS": "dynamic",
+    "B_BURN_DAMAGE": "dynamic",
+    "B_BURN_FACADE_DMG": "dynamic",
+    "B_BINDING_DAMAGE": "dynamic",
+    "B_PSYWAVE_DMG": "dynamic",
+    "B_PAYBACK_SWITCH_BOOST": "dynamic",
+    "B_HIDDEN_POWER_DMG": "dynamic",
+    "B_ROUGH_SKIN_DMG": "dynamic",
+    "B_KNOCK_OFF_DMG": "dynamic",
+    "B_SPORT_DMG_REDUCTION": "dynamic",
+    "B_EXPLOSION_DEFENSE": "dynamic",
+    "B_PARENTAL_BOND_DMG": "dynamic",
+    "B_MULTIPLE_TARGETS_DMG": "dynamic",
+    "B_STRUGGLE_RECOIL": "dynamic",
+    "B_RETURN_FRUSTRATION_DMG": "dynamic",
+    "B_GHOSTS_ESCAPE": "dynamic",
+    "B_PARALYZE_ELECTRIC": "dynamic",
+    "B_POWDER_GRASS": "dynamic",
+    "B_UPDATED_TYPE_MATCHUPS": "dynamic",
+    "B_PRANKSTER_DARK_TYPES": "dynamic",
+    "B_SHEER_COLD_IMMUNITY": "dynamic",
+    "B_ROOST_PURE_FLYING": "dynamic",
+    "B_STATUS_TYPE_IMMUNITY": "dynamic",
+    "B_FIXED_DMG_IGNORES_TYPE": "dynamic",
+    "B_BINDING_TURNS": "dynamic",
+    "B_UPROAR_TURNS": "dynamic",
+    "B_UPROAR_IGNORE_SOUNDPROOF": "dynamic",
+    "B_DISABLE_TURNS": "dynamic",
+    "B_TAILWIND_TURNS": "dynamic",
+    "B_SLEEP_TURNS": "dynamic",
+    "B_TAUNT_TURNS": "dynamic",
+    "B_ENCORE_TURNS": "dynamic",
+    "B_SPORT_TURNS": "dynamic",
+    "B_MEGA_EVO_TURN_ORDER": "dynamic",
+    "B_RECALC_TURN_AFTER_ACTIONS": "dynamic",
+    "B_FAINT_SWITCH_IN": "dynamic",
+    "B_FREEZE_TURNS": "dynamic",
+    "B_UPDATED_MOVE_DATA": "dynamic",
+    "B_UPDATED_MOVE_TYPES": "dynamic",
+    "B_UPDATED_MOVE_FLAGS": "dynamic",
+    "B_PHYSICAL_SPECIAL_SPLIT": "dynamic",
+    "B_RECOIL_IF_MISS_DMG": "dynamic",
+    "B_KLUTZ_FLING_INTERACTION": "dynamic",
+    "B_UPDATED_CONVERSION": "dynamic",
+    "B_UPDATED_CONVERSION_2": "dynamic",
+    "B_PP_REDUCED_BY_SPITE": "dynamic",
+    "B_HIDDEN_POWER_COUNTER": "dynamic",
+    "B_MODERN_TRICK_CHOICE_LOCK": "dynamic",
+    "B_PROTECT_FAILURE_RATE": "dynamic",
+    "B_UPDATED_ABILITY_DATA": "dynamic",
+    "B_TOXIC_NEVER_MISS": "dynamic",
+    "B_MINIMIZE_DMG_ACC": "dynamic",
+    "B_BLIZZARD_HAIL": "dynamic",
+    "B_SHEER_COLD_ACC": "dynamic",
+    "B_FELL_STINGER_STAT_RAISE": "dynamic",
+    "B_KINGS_SHIELD_LOWER_ATK": "dynamic",
+    "B_SPEED_BUFFING_RAPID_SPIN": "dynamic",
+    "B_CHARGE_SPDEF_RAISE": "dynamic",
+    "B_MINIMIZE_EVASION": "dynamic",
+    "B_GROWTH_STAT_RAISE": "dynamic",
+    "B_FOCUS_ENERGY_CRIT_RATIO": "dynamic",
+    "B_PSYCH_UP_CRIT_RATIO": "dynamic",
+    "B_INCINERATE_GEMS": "dynamic",
+    "B_CAN_SPITE_FAIL": "dynamic",
+    "B_CRASH_IF_TARGET_IMMUNE": "dynamic",
+    "B_MEMENTO_FAIL": "dynamic",
+    "B_PARTING_SHOT_SWITCH": "dynamic",
+    "B_BATON_PASS_TRAPPING": "dynamic",
+    "B_GLARE_GHOST": "dynamic",
+    "B_SKILL_SWAP": "dynamic",
+    "B_BRICK_BREAK": "dynamic",
+    "B_WISH_HP_SOURCE": "dynamic",
+    "B_RAMPAGE_CONFUSION": "dynamic",
+    "B_HEAL_BLOCKING": "dynamic",
+    "B_ROOTED_GROUNDING": "dynamic",
+    "B_METRONOME_MOVES": "dynamic",
+    "B_TELEPORT_BEHAVIOR": "dynamic",
+    "B_BEAT_UP": "dynamic",
+    "B_DARK_VOID_FAIL": "dynamic",
+    "B_HIT_THAW": "dynamic",
+    "B_HEALING_WISH_SWITCH": "dynamic",
+    "B_DEFOG_EFFECT_CLEARING": "dynamic",
+    "B_HAZE_FOCUS_ENERGY": "dynamic",
+    "B_AUTOTOMIZE_FORM_CHANGE": "dynamic",
+    "B_STOCKPILE_RAISES_DEFS": "dynamic",
+    "B_TRANSFORM_SEMI_INV_FAIL": "dynamic",
+    "B_TRANSFORM_TARGET_FAIL": "dynamic",
+    "B_TRANSFORM_USER_FAIL": "dynamic",
+    "B_TRANSFORM_SUBSTITUTE_FAIL": "dynamic",
+    "B_TRANSFORM_SHINY": "dynamic",
+    "B_TRANSFORM_BATTLE_REWARDS": "dynamic",
+    "B_TRANSFORM_CATCH_RATE": "dynamic",
+    "B_TRANSFORM_FORM_CHANGES": "dynamic",
+    "B_WIDE_GUARD": "dynamic",
+    "B_QUICK_GUARD": "dynamic",
+    "B_IMPRISON": "dynamic",
+    "B_TAUNT_ME_FIRST": "dynamic",
+    "B_ALLY_SWITCH_FAIL_CHANCE": "dynamic",
+    "B_SKETCH_BANS": "dynamic",
+    "B_KNOCK_OFF_REMOVAL": "dynamic",
+    "B_HEAL_BELL_SOUNDPROOF": "dynamic",
+    "B_CHARGE": "dynamic",
+    "B_POWDER_STATUS_HEAVY_RAIN": "dynamic",
+    "B_AFTER_YOU_TURN_ORDER": "dynamic",
+    "B_QUASH_TURN_ORDER": "dynamic",
+    "B_DESTINY_BOND_FAIL": "dynamic",
+    "B_FORESIGHT_FAIL": "dynamic",
+    "B_MIRACLE_EYE_FAIL": "dynamic",
+    "B_PURSUIT_TARGET": "dynamic",
+    "B_SKIP_RECHARGE": "dynamic",
+    "B_ENCORE_TARGET": "dynamic",
+    "B_TIME_OF_DAY_HEALING_MOVES": "dynamic",
+    "B_DREAM_EATER_LIQUID_OOZE": "dynamic",
+    "B_DREAM_EATER_SUBSTITUTE": "dynamic",
+    "B_SNATCH": "dynamic",
+    "B_FOCUS_PUNCH_FAILURE": "dynamic",
+    "B_COUNTER_MIRROR_COAT_ALLY": "dynamic",
+    "B_COUNTER_TRY_HIT_PARTNER": "dynamic",
+    "B_RAGE_BUILDS": "dynamic",
+    "B_CHECK_USER_FAILURE": "dynamic",
+    "B_ABSORB_MESSAGE": "dynamic",
+    "B_UPROAR": "dynamic",
+    "B_FIRST_TURN_MOVE": "dynamic",
+    "B_SALT_CURE_DAMAGE": "dynamic",
+    "B_BELCH_SELECTABLE": "dynamic",
+    "B_STUFF_CHEEKS_SELECTABLE": "dynamic",
+    "B_SPIT_UP_SELECTABLE": "dynamic",
+    "B_MOVES_THAT_REMOVE_TYPE": "dynamic",
+    "B_LAST_RESORT_SELECTABLE": "dynamic",
+    "B_FAINT_MOVE_EFFECT_TIMING": "dynamic",
+    "B_ENCORE_PRIORITY": "dynamic",
+    "B_RAGE_FIST": "dynamic",
+    "B_MOVE_EFFECTS_BEFORE_MOVES": "dynamic",
+    "B_GALE_WINGS": "dynamic",
+    "B_STANCE_CHANGE_FAIL": "dynamic",
+    "B_SHADOW_TAG_ESCAPE": "dynamic",
+    "B_MOODY_ACC_EVASION": "dynamic",
+    "B_FLASH_FIRE_FROZEN": "dynamic",
+    "B_SYNCHRONIZE_TOXIC": "dynamic",
+    "B_UPDATED_INTIMIDATE": "dynamic",
+    "B_OBLIVIOUS_TAUNT": "dynamic",
+    "B_STURDY": "dynamic",
+    "B_PLUS_MINUS_INTERACTION": "dynamic",
+    "B_WEATHER_FORMS": "dynamic",
+    "B_SYMBIOSIS_GEMS": "dynamic",
+    "B_REDIRECT_ABILITY_IMMUNITY": "dynamic",
+    "B_REDIRECT_ABILITY_ALLIES": "dynamic",
+    "B_LEAF_GUARD_PREVENTS_REST": "dynamic",
+    "B_TRANSISTOR_BOOST": "dynamic",
+    "B_ILLUMINATE_EFFECT": "dynamic",
+    "B_WEAK_ARMOR_SPEED": "dynamic",
+    "B_PROTEAN_LIBERO": "dynamic",
+    "B_INTREPID_SWORD": "dynamic",
+    "B_DAUNTLESS_SHIELD": "dynamic",
+    "B_DISGUISE_HP_LOSS": "dynamic",
+    "B_ABILITY_TRIGGER_CHANCE": "dynamic",
+    "B_PICKUP_WILD": "dynamic",
+    "B_MAGIC_GUARD": "dynamic",
+    "B_BATTLE_BOND": "dynamic",
+    "B_ATE_MULTIPLIER": "dynamic",
+    "B_DEFIANT_STICKY_WEB": "dynamic",
+    "B_MIRROR_ARMOR_STICKY_WEB": "dynamic",
+    "B_POWDER_OVERCOAT": "dynamic",
+    "B_INFILTRATOR_SUBSTITUTE": "dynamic",
+    "B_DANCER_ORDER": "dynamic",
+    "B_UNSEEN_FIST_PIERCING_DRILL": "dynamic",
+    "B_CONFUSE_BERRIES_HEAL": "dynamic",
+    "B_X_ITEMS_BUFF": "dynamic",
+    "B_MENTAL_HERB": "dynamic",
+    "B_RETURN_STOLEN_NPC_ITEMS": "dynamic",
+    "B_STEAL_WILD_ITEMS": "dynamic",
+    "B_RESTORE_HELD_BATTLE_ITEMS": "dynamic",
+    "B_SOUL_DEW_BOOST": "dynamic",
+    "B_NET_BALL_MODIFIER": "dynamic",
+    "B_DIVE_BALL_MODIFIER": "dynamic",
+    "B_NEST_BALL_MODIFIER": "dynamic",
+    "B_REPEAT_BALL_MODIFIER": "dynamic",
+    "B_TIMER_BALL_MODIFIER": "dynamic",
+    "B_DUSK_BALL_MODIFIER": "dynamic",
+    "B_QUICK_BALL_MODIFIER": "dynamic",
+    "B_LURE_BALL_MODIFIER": "dynamic",
+    "B_HEAVY_BALL_MODIFIER": "dynamic",
+    "B_DREAM_BALL_MODIFIER": "dynamic",
+    "B_FRIEND_BALL_MODIFIER": "dynamic",
+    "B_SERENE_GRACE_BOOST": "dynamic",
+    "B_IRON_BALL": "dynamic",
+    "B_ABILITY_WEATHER": "dynamic",
+    "B_SANDSTORM_SPDEF_BOOST": "dynamic",
+    "B_SANDSTORM_SOLAR_BEAM": "dynamic",
+    "B_OVERWORLD_FOG": "dynamic",
+    "B_OVERWORLD_SNOW": "dynamic",
+    "B_SNOW_WARNING": "dynamic",
+    "B_OVERWORLD_WEATHER_OVERRIDE": "dynamic",
+    "B_TERRAIN_TYPE_BOOST": "dynamic",
+    "B_SECRET_POWER_EFFECT": "dynamic",
+    "B_SECRET_POWER_ANIMATION": "dynamic",
+    "B_NATURE_POWER_MOVES": "dynamic",
+    "B_CAMOUFLAGE_TYPES": "dynamic",
+    "B_HPBAR_COLOR_THRESHOLD": "dynamic",
+    "B_SEMI_INVULNERABLE_CATCH": "dynamic",
+    "B_INCAPACITATED_CATCH_BONUS": "dynamic",
+    "B_LOW_LEVEL_CATCH_BONUS": "dynamic",
+    "B_MISSING_BADGE_CATCH_MALUS": "dynamic",
+    "B_CRITICAL_CAPTURE_IF_OWNED": "dynamic",
+    "B_CATCH_SWAP_INTO_PARTY": "dynamic",
+    "B_MULTI_BATTLE_WHITEOUT": "dynamic",
+    "B_EVOLUTION_AFTER_WHITEOUT": "dynamic",
+    "B_TRAINER_CLASS_POKE_BALLS": "dynamic",
+    "B_OBEDIENCE_MECHANICS": "dynamic",
+    "B_TOXIC_REVERSAL": "dynamic",
+    "B_TRY_CATCH_TRAINER_BALL": "dynamic",
+    "B_ENEMY_THROW_BALLS": "dynamic",
+    "B_ENEMY_THROW_BALLS_SOUND": "dynamic",
+    "B_PLAYER_THROW_BALLS_SOUND": "dynamic",
+    "B_ENEMY_MON_SHADOW_STYLE": "dynamic",
+    "B_MOVE_REARRANGEMENT_IN_BATTLE": "dynamic",
+    "B_EMERGENCY_EXIT": "dynamic",
+    "B_FAINTING_KEEPS_FORM": "dynamic",
+    "B_HP_RESTORATION_ROUNDING": "dynamic",
+    "B_PRESSURE_ALLIES": "dynamic",
+    "B_QUEUED_SWITCH_TIMINGS": "dynamic",
+    "B_RUN_AWAY": "dynamic",
+    "B_SHEER_FORCE_TIMING": "dynamic",
+    "B_TRUANT": "dynamic"
+   },
+   "how": "Each mechanic is chosen separately with ConfigureNamed(\"<option>\", \"GEN_x\"); there is no single generation switch.",
+   "confidence": "medium",
+   "notes": "Umbrella feature: list is the generation-keyed battle options from the prior classification (mostly the GetConfig table). B_UPDATED_TYPE_MATCHUPS is refused. Coverage is by design partial/representative. Non-dynamic: B_UPDATED_TYPE_MATCHUPS=refused."
+  },
+  {
+   "key": "initial-conditions/wild-pokemon-ai-settings",
+   "options": [
+    "WE_SMART_WILD_AI_FLAG",
+    "B_VAR_WILD_AI_FLAGS"
+   ],
+   "statuses": {
+    "WE_SMART_WILD_AI_FLAG": "dynamic",
+    "B_VAR_WILD_AI_FLAGS": "dynamic"
+   },
+   "how": "game.Config.ConfigureNamed(\"WE_SMART_WILD_AI_FLAG\", \"TRUE\") binds a flag that makes wild AI smart; ConfigureNamed(\"B_VAR_WILD_AI_FLAGS\", \"TRUE\") binds a var whose value is ORed into wild AI flags.",
+   "confidence": "high",
+   "notes": "The default wild AI flag set is hardcoded in GetWildAiFlags() (src/battle_ai_main.c), not a config option."
+  },
+  {
+   "key": "battle-pacing/simultaneous-hp-bar-changes",
+   "options": [],
+   "statuses": {},
+   "how": "Not configurable: no include/config option exists.",
+   "confidence": "high",
+   "notes": "NO CONFIG OPTION. Simultaneous HP reduction for spread moves is unconditional engine behaviour in 1.17.1. Nearby but different: B_FAST_HP_DRAIN, B_HIDE_HEALTHBOX_IN_ANIMS."
+  },
+  {
+   "key": "battle-pacing/shortcut-to-run",
+   "options": [
+    "B_QUICK_MOVE_CURSOR_TO_RUN"
+   ],
+   "statuses": {
+    "B_QUICK_MOVE_CURSOR_TO_RUN": "dynamic"
+   },
+   "how": "game.Config.ConfigureNamed(\"B_QUICK_MOVE_CURSOR_TO_RUN\", \"TRUE\").",
+   "confidence": "high",
+   "notes": ""
+  },
+  {
+   "key": "battle-pacing/faster-battle-introduction",
+   "options": [
+    "B_FAST_INTRO_PKMN_TEXT",
+    "B_FAST_INTRO_NO_SLIDE",
+    "B_WAIT_TIME_MULTIPLIER"
+   ],
+   "statuses": {
+    "B_FAST_INTRO_PKMN_TEXT": "dynamic",
+    "B_FAST_INTRO_NO_SLIDE": "dynamic",
+    "B_WAIT_TIME_MULTIPLIER": "dynamic"
+   },
+   "how": "game.Config.ConfigureNamed(\"B_FAST_INTRO_PKMN_TEXT\", \"TRUE\") and/or (\"B_FAST_INTRO_NO_SLIDE\", \"TRUE\"). game.Config.Configure(\"B_WAIT_TIME_MULTIPLIER\", n) sets the battle text pause length (vanilla 16; waits are n x 4, 3, 2 or 1 frames).",
+   "confidence": "high",
+   "notes": "B_WAIT_TIME_MULTIPLIER (battle text pause length) is selectable since patch 0094: B_WAIT_TIME_* assemble as marked units multiplied at run time."
+  },
+  {
+   "key": "battle-pacing/hp-bar-animation-speed",
+   "options": [
+    "B_FAST_HP_DRAIN",
+    "B_FAST_EXP_GROW"
+   ],
+   "statuses": {
+    "B_FAST_HP_DRAIN": "dynamic",
+    "B_FAST_EXP_GROW": "dynamic"
+   },
+   "how": "game.Config.ConfigureNamed(\"B_FAST_HP_DRAIN\", \"TRUE\"/\"FALSE\"); B_FAST_EXP_GROW is the EXP-bar equivalent.",
+   "confidence": "high",
+   "notes": ""
+  },
+  {
+   "key": "battle-pacing/ai-computation-performance",
+   "options": [],
+   "statuses": {},
+   "how": "Not configurable: no include/config option exists.",
+   "confidence": "high",
+   "notes": "NO CONFIG OPTION. 'Faster AI calculations' (FEATURES.md:39) is a code optimisation in battle_ai_*.c, always on. DEBUG_AI_DELAY_TIMER only displays timing in developer builds."
+  },
+  {
+   "key": "ai/switching-decisions",
+   "options": [
+    "SHOULD_SWITCH_WONDER_GUARD_PERCENTAGE",
+    "SHOULD_SWITCH_TRUANT_PERCENTAGE",
+    "SHOULD_SWITCH_ALL_MOVES_BAD_PERCENTAGE",
+    "STAY_IN_STATS_RAISED",
+    "SHOULD_SWITCH_ABSORBS_MOVE_PERCENTAGE",
+    "SHOULD_SWITCH_ABSORBS_HIDDEN_POWER_PERCENTAGE",
+    "SHOULD_SWITCH_TRAPPER_PERCENTAGE",
+    "SHOULD_SWITCH_FREE_TURN_PERCENTAGE",
+    "STAY_IN_ABSORBING_PERCENTAGE",
+    "SHOULD_SWITCH_HASBADODDS_PERCENTAGE",
+    "SHOULD_SWITCH_ENCORE_STATUS_PERCENTAGE",
+    "SHOULD_SWITCH_ENCORE_DAMAGE_PERCENTAGE",
+    "SHOULD_SWITCH_CHOICE_LOCKED_PERCENTAGE",
+    "SHOULD_SWITCH_ATTACKING_STAT_MINUS_TWO_PERCENTAGE",
+    "SHOULD_SWITCH_ATTACKING_STAT_MINUS_THREE_PLUS_PERCENTAGE",
+    "SHOULD_SWITCH_ALL_SCORES_BAD_PERCENTAGE",
+    "SHOULD_SWITCH_DYN_FUNC_PERCENTAGE",
+    "SHOULD_SWITCH_LOSES_1V1_PERCENTAGE",
+    "SHOULD_SWITCH_PERISH_SONG_PERCENTAGE",
+    "SHOULD_SWITCH_YAWN_PERCENTAGE",
+    "SHOULD_SWITCH_BADLY_POISONED_PERCENTAGE",
+    "SHOULD_SWITCH_BADLY_POISONED_STATS_RAISED_PERCENTAGE",
+    "SHOULD_SWITCH_CURSED_PERCENTAGE",
+    "SHOULD_SWITCH_CURSED_STATS_RAISED_PERCENTAGE",
+    "SHOULD_SWITCH_NIGHTMARE_PERCENTAGE",
+    "SHOULD_SWITCH_NIGHTMARE_STATS_RAISED_PERCENTAGE",
+    "SHOULD_SWITCH_SEEDED_PERCENTAGE",
+    "SHOULD_SWITCH_SEEDED_STATS_RAISED_PERCENTAGE",
+    "SHOULD_SWITCH_INFATUATION_PERCENTAGE",
+    "SHOULD_SWITCH_NATURAL_CURE_STRONG_PERCENTAGE",
+    "SHOULD_SWITCH_NATURAL_CURE_STRONG_STATS_RAISED_PERCENTAGE",
+    "SHOULD_SWITCH_NATURAL_CURE_WEAK_PERCENTAGE",
+    "SHOULD_SWITCH_NATURAL_CURE_WEAK_STATS_RAISED_PERCENTAGE",
+    "SHOULD_SWITCH_REGENERATOR_PERCENTAGE",
+    "SHOULD_SWITCH_REGENERATOR_STATS_RAISED_PERCENTAGE",
+    "SHOULD_SWITCH_INTIMIDATE_PERCENTAGE",
+    "SHOULD_SWITCH_INTIMIDATE_STATS_RAISED_PERCENTAGE",
+    "SHOULD_SWITCH_WISH_PASSING_PERCENTAGE",
+    "ALL_MOVES_BAD_STATUS_MOVES_BAD",
+    "AI_BAD_SCORE_THRESHOLD",
+    "AI_GOOD_SCORE_THRESHOLD",
+    "ALL_MOVES_BAD_NEEDS_GOOD_SWITCHIN",
+    "ALL_SCORES_BAD_NEEDS_GOOD_SWITCHIN",
+    "AI_DEFENSIVE_KO_THRESHOLD",
+    "AI_TYPE_MATCHUP_THRESHOLD",
+    "AI_WISH_HEAL_THRESHOLD",
+    "AI_SWITCHIN_DAMAGE_THRESHOLD",
+    "RANDOMIZE_SWITCHIN_ANY_VALID",
+    "CAN_1V1_MATCHUP_POINTS",
+    "DEFENSIVE_MATCHUP_POINTS",
+    "OFFENSIVE_MATCHUP_POINTS",
+    "OUTSPEED_MATCHUP_POINTS"
+   ],
+   "statuses": {
+    "SHOULD_SWITCH_WONDER_GUARD_PERCENTAGE": "dynamic",
+    "SHOULD_SWITCH_TRUANT_PERCENTAGE": "dynamic",
+    "SHOULD_SWITCH_ALL_MOVES_BAD_PERCENTAGE": "dynamic",
+    "STAY_IN_STATS_RAISED": "dynamic",
+    "SHOULD_SWITCH_ABSORBS_MOVE_PERCENTAGE": "dynamic",
+    "SHOULD_SWITCH_ABSORBS_HIDDEN_POWER_PERCENTAGE": "dynamic",
+    "SHOULD_SWITCH_TRAPPER_PERCENTAGE": "dynamic",
+    "SHOULD_SWITCH_FREE_TURN_PERCENTAGE": "dynamic",
+    "STAY_IN_ABSORBING_PERCENTAGE": "dynamic",
+    "SHOULD_SWITCH_HASBADODDS_PERCENTAGE": "dynamic",
+    "SHOULD_SWITCH_ENCORE_STATUS_PERCENTAGE": "dynamic",
+    "SHOULD_SWITCH_ENCORE_DAMAGE_PERCENTAGE": "dynamic",
+    "SHOULD_SWITCH_CHOICE_LOCKED_PERCENTAGE": "dynamic",
+    "SHOULD_SWITCH_ATTACKING_STAT_MINUS_TWO_PERCENTAGE": "dynamic",
+    "SHOULD_SWITCH_ATTACKING_STAT_MINUS_THREE_PLUS_PERCENTAGE": "dynamic",
+    "SHOULD_SWITCH_ALL_SCORES_BAD_PERCENTAGE": "dynamic",
+    "SHOULD_SWITCH_DYN_FUNC_PERCENTAGE": "dynamic",
+    "SHOULD_SWITCH_LOSES_1V1_PERCENTAGE": "dynamic",
+    "SHOULD_SWITCH_PERISH_SONG_PERCENTAGE": "dynamic",
+    "SHOULD_SWITCH_YAWN_PERCENTAGE": "dynamic",
+    "SHOULD_SWITCH_BADLY_POISONED_PERCENTAGE": "dynamic",
+    "SHOULD_SWITCH_BADLY_POISONED_STATS_RAISED_PERCENTAGE": "dynamic",
+    "SHOULD_SWITCH_CURSED_PERCENTAGE": "dynamic",
+    "SHOULD_SWITCH_CURSED_STATS_RAISED_PERCENTAGE": "dynamic",
+    "SHOULD_SWITCH_NIGHTMARE_PERCENTAGE": "dynamic",
+    "SHOULD_SWITCH_NIGHTMARE_STATS_RAISED_PERCENTAGE": "dynamic",
+    "SHOULD_SWITCH_SEEDED_PERCENTAGE": "dynamic",
+    "SHOULD_SWITCH_SEEDED_STATS_RAISED_PERCENTAGE": "dynamic",
+    "SHOULD_SWITCH_INFATUATION_PERCENTAGE": "dynamic",
+    "SHOULD_SWITCH_NATURAL_CURE_STRONG_PERCENTAGE": "dynamic",
+    "SHOULD_SWITCH_NATURAL_CURE_STRONG_STATS_RAISED_PERCENTAGE": "dynamic",
+    "SHOULD_SWITCH_NATURAL_CURE_WEAK_PERCENTAGE": "dynamic",
+    "SHOULD_SWITCH_NATURAL_CURE_WEAK_STATS_RAISED_PERCENTAGE": "dynamic",
+    "SHOULD_SWITCH_REGENERATOR_PERCENTAGE": "dynamic",
+    "SHOULD_SWITCH_REGENERATOR_STATS_RAISED_PERCENTAGE": "dynamic",
+    "SHOULD_SWITCH_INTIMIDATE_PERCENTAGE": "dynamic",
+    "SHOULD_SWITCH_INTIMIDATE_STATS_RAISED_PERCENTAGE": "dynamic",
+    "SHOULD_SWITCH_WISH_PASSING_PERCENTAGE": "dynamic",
+    "ALL_MOVES_BAD_STATUS_MOVES_BAD": "dynamic",
+    "AI_BAD_SCORE_THRESHOLD": "dynamic",
+    "AI_GOOD_SCORE_THRESHOLD": "dynamic",
+    "ALL_MOVES_BAD_NEEDS_GOOD_SWITCHIN": "dynamic",
+    "ALL_SCORES_BAD_NEEDS_GOOD_SWITCHIN": "dynamic",
+    "AI_DEFENSIVE_KO_THRESHOLD": "dynamic",
+    "AI_TYPE_MATCHUP_THRESHOLD": "dynamic",
+    "AI_WISH_HEAL_THRESHOLD": "dynamic",
+    "AI_SWITCHIN_DAMAGE_THRESHOLD": "dynamic",
+    "RANDOMIZE_SWITCHIN_ANY_VALID": "dynamic",
+    "CAN_1V1_MATCHUP_POINTS": "dynamic",
+    "DEFENSIVE_MATCHUP_POINTS": "dynamic",
+    "OFFENSIVE_MATCHUP_POINTS": "dynamic",
+    "OUTSPEED_MATCHUP_POINTS": "dynamic"
+   },
+   "how": "game.Config.Configure the SHOULD_SWITCH_* percentages and switching thresholds (e.g. Configure(\"SHOULD_SWITCH_HASBADODDS_PERCENTAGE\", 80)).",
+   "confidence": "high",
+   "notes": "Tuning knobs; whether a trainer uses smart switching at all is its AI_FLAG_SMART_SWITCHING trainer flag (trainer data, not include/config)."
+  },
+  {
+   "key": "ai/ai-information-limits",
+   "options": [
+    "ASSUME_STAB_SEES_ABILITY",
+    "ASSUME_STATUS_MOVES_HAS_TUNING",
+    "ASSUME_STATUS_HIGH_ODDS",
+    "ASSUME_STATUS_MEDIUM_ODDS",
+    "ASSUME_STATUS_LOW_ODDS",
+    "ASSUME_ALL_STATUS_ODDS",
+    "SMART_SWITCHING_OMNISCIENT",
+    "PREDICT_SWITCH_CHANCE",
+    "PREDICT_MOVE_CHANCE",
+    "AI_DAMAGES_THROUGH_BERRIES",
+    "AI_IGNORE_BERRY_KO_THRESHOLD"
+   ],
+   "statuses": {
+    "ASSUME_STAB_SEES_ABILITY": "dynamic",
+    "ASSUME_STATUS_MOVES_HAS_TUNING": "dynamic",
+    "ASSUME_STATUS_HIGH_ODDS": "dynamic",
+    "ASSUME_STATUS_MEDIUM_ODDS": "dynamic",
+    "ASSUME_STATUS_LOW_ODDS": "dynamic",
+    "ASSUME_ALL_STATUS_ODDS": "dynamic",
+    "SMART_SWITCHING_OMNISCIENT": "dynamic",
+    "PREDICT_SWITCH_CHANCE": "dynamic",
+    "PREDICT_MOVE_CHANCE": "dynamic",
+    "AI_DAMAGES_THROUGH_BERRIES": "dynamic",
+    "AI_IGNORE_BERRY_KO_THRESHOLD": "dynamic"
+   },
+   "how": "game.Config.Configure the ASSUME_* odds, PREDICT_* chances and SMART_SWITCHING_OMNISCIENT / AI_DAMAGES_THROUGH_BERRIES switches.",
+   "confidence": "medium",
+   "notes": "Omniscience itself is the AI_FLAG_OMNISCIENT trainer flag (trainer data); these options tune the prediction model."
+  },
+  {
+   "key": "ai/risk-and-partner-policies",
+   "options": [
+    "RISKY_AI_CRIT_STAGE_THRESHOLD",
+    "RISKY_AI_CRIT_THRESHOLD_GEN_1",
+    "AI_ROLL_ATTACKING",
+    "AI_ROLL_DEFENDING",
+    "AI_ROLL_SWITCHIN_ATTACKING",
+    "AI_ROLL_SWITCHIN_DEFENDING",
+    "AI_ROLL_SHOULD_SETUP_DEFENDING",
+    "AI_ROLL_ATTACKING_PARTNER",
+    "FRIENDLY_FIRE_RISKY_THRESHOLD",
+    "FRIENDLY_FIRE_NORMAL_THRESHOLD",
+    "FRIENDLY_FIRE_CONSERVATIVE_THRESHOLD",
+    "AI_FLAG_ATTACKS_PARTNER_FOCUSES_PARTNER",
+    "AI_REVERSE_BATTLER_LOGIC_ORDER_CHANCE",
+    "FAKE_OUT_SAVE_ALLY_CHANCE",
+    "DOUBLE_TRICK_ROOM_ON_LAST_TURN_CHANCE",
+    "TAILWIND_IN_TRICK_ROOM_CHANCE",
+    "LAST_MON_PREFERS_NOT_SACRIFICE",
+    "AI_DOUBLE_TARGET_COORDINATION"
+   ],
+   "statuses": {
+    "RISKY_AI_CRIT_STAGE_THRESHOLD": "dynamic",
+    "RISKY_AI_CRIT_THRESHOLD_GEN_1": "dynamic",
+    "AI_ROLL_ATTACKING": "dynamic",
+    "AI_ROLL_DEFENDING": "dynamic",
+    "AI_ROLL_SWITCHIN_ATTACKING": "dynamic",
+    "AI_ROLL_SWITCHIN_DEFENDING": "dynamic",
+    "AI_ROLL_SHOULD_SETUP_DEFENDING": "dynamic",
+    "AI_ROLL_ATTACKING_PARTNER": "dynamic",
+    "FRIENDLY_FIRE_RISKY_THRESHOLD": "dynamic",
+    "FRIENDLY_FIRE_NORMAL_THRESHOLD": "dynamic",
+    "FRIENDLY_FIRE_CONSERVATIVE_THRESHOLD": "dynamic",
+    "AI_FLAG_ATTACKS_PARTNER_FOCUSES_PARTNER": "dynamic",
+    "AI_REVERSE_BATTLER_LOGIC_ORDER_CHANCE": "dynamic",
+    "FAKE_OUT_SAVE_ALLY_CHANCE": "dynamic",
+    "DOUBLE_TRICK_ROOM_ON_LAST_TURN_CHANCE": "dynamic",
+    "TAILWIND_IN_TRICK_ROOM_CHANCE": "dynamic",
+    "LAST_MON_PREFERS_NOT_SACRIFICE": "dynamic",
+    "AI_DOUBLE_TARGET_COORDINATION": "dynamic"
+   },
+   "how": "game.Config.Configure the AI_ROLL_* damage-roll assumptions, FRIENDLY_FIRE_* thresholds, RISKY_AI_* crit thresholds and partner/double chances.",
+   "confidence": "medium",
+   "notes": "Risky/Conservative/AttacksPartner behaviour is chosen by trainer AI flags; these options tune them."
+  },
+  {
+   "key": "caps/level-cap",
+   "options": [
+    "B_LEVEL_CAP_TYPE",
+    "B_LEVEL_CAP_VARIABLE"
+   ],
+   "statuses": {
+    "B_LEVEL_CAP_TYPE": "dynamic-except-build-checks",
+    "B_LEVEL_CAP_VARIABLE": "dynamic-except-build-checks"
+   },
+   "how": "game.Config.ConfigureNamed(\"B_LEVEL_CAP_TYPE\", \"LEVEL_CAP_FLAG_LIST\" or \"LEVEL_CAP_VARIABLE\"); with VARIABLE, ConfigureNamed(\"B_LEVEL_CAP_VARIABLE\", \"TRUE\") binds the reserved var.",
+   "confidence": "high",
+   "notes": "Flag-list thresholds come from sLevelCapFlagMap (src/caps.c data), not config. Applying a cap also needs B_EXP_CAP_TYPE (experience-at-the-cap)."
+  },
+  {
+   "key": "caps/effort-value-cap",
+   "options": [
+    "B_EV_CAP_TYPE",
+    "B_EV_CAP_VARIABLE",
+    "B_EV_ITEMS_CAP",
+    "P_EV_CAP",
+    "I_VITAMIN_EV_CAP"
+   ],
+   "statuses": {
+    "B_EV_CAP_TYPE": "dynamic-except-build-checks",
+    "B_EV_CAP_VARIABLE": "dynamic",
+    "B_EV_ITEMS_CAP": "dynamic",
+    "P_EV_CAP": "dynamic",
+    "I_VITAMIN_EV_CAP": "dynamic"
+   },
+   "how": "game.Config.ConfigureNamed(\"B_EV_CAP_TYPE\", \"EV_CAP_FLAG_LIST\"/\"EV_CAP_VARIABLE\"/\"EV_CAP_NO_GAIN\"); bind B_EV_CAP_VARIABLE for the variable mode; B_EV_ITEMS_CAP, P_EV_CAP, I_VITAMIN_EV_CAP adjust item and per-stat limits.",
+   "confidence": "high",
+   "notes": "Flag-list values come from sEVCapFlagMap (data)."
+  },
+  {
+   "key": "caps/rare-candy-cap-behavior",
+   "options": [
+    "B_RARE_CANDY_CAP"
+   ],
+   "statuses": {
+    "B_RARE_CANDY_CAP": "dynamic"
+   },
+   "how": "game.Config.ConfigureNamed(\"B_RARE_CANDY_CAP\", \"TRUE\").",
+   "confidence": "high",
+   "notes": ""
+  },
+  {
+   "key": "caps/experience-at-the-cap",
+   "options": [
+    "B_EXP_CAP_TYPE",
+    "B_LEVEL_CAP_EXP_UP"
+   ],
+   "statuses": {
+    "B_EXP_CAP_TYPE": "dynamic-except-build-checks",
+    "B_LEVEL_CAP_EXP_UP": "dynamic"
+   },
+   "how": "game.Config.ConfigureNamed(\"B_EXP_CAP_TYPE\", \"EXP_CAP_HARD\"/\"EXP_CAP_SOFT\"); B_LEVEL_CAP_EXP_UP boosts EXP below the cap.",
+   "confidence": "high",
+   "notes": ""
+  },
+  {
+   "key": "caps/sleep-clause",
+   "options": [
+    "B_SLEEP_CLAUSE",
+    "B_FLAG_SLEEP_CLAUSE"
+   ],
+   "statuses": {
+    "B_SLEEP_CLAUSE": "dynamic",
+    "B_FLAG_SLEEP_CLAUSE": "dynamic"
+   },
+   "how": "game.Config.ConfigureNamed(\"B_SLEEP_CLAUSE\", \"TRUE\") for always-on, or bind B_FLAG_SLEEP_CLAUSE and set the flag per battle.",
+   "confidence": "high",
+   "notes": ""
+  },
+  {
+   "key": "caps/type-indicators",
+   "options": [
+    "B_SHOW_TYPES"
+   ],
+   "statuses": {
+    "B_SHOW_TYPES": "dynamic"
+   },
+   "how": "game.Config.ConfigureNamed(\"B_SHOW_TYPES\", \"SHOW_TYPES_ALWAYS\"/\"_SEEN\"/\"_CAUGHT\").",
+   "confidence": "high",
+   "notes": ""
+  },
+  {
+   "key": "breeding/inherited-poke-ball",
+   "options": [
+    "P_BALL_INHERITANCE"
+   ],
+   "statuses": {
+    "P_BALL_INHERITANCE": "dynamic"
+   },
+   "how": "game.Config.ConfigureNamed(\"P_BALL_INHERITANCE\", \"GEN_x\").",
+   "confidence": "high",
+   "notes": ""
+  },
+  {
+   "key": "breeding/inherited-egg-moves",
+   "options": [
+    "P_MOVE_INHERITANCE",
+    "P_EGG_MOVE_TRANSFER"
+   ],
+   "statuses": {
+    "P_MOVE_INHERITANCE": "dynamic",
+    "P_EGG_MOVE_TRANSFER": "dynamic"
+   },
+   "how": "game.Config.ConfigureNamed(\"P_MOVE_INHERITANCE\", \"GEN_x\") and (\"P_EGG_MOVE_TRANSFER\", \"GEN_x\").",
+   "confidence": "high",
+   "notes": ""
+  },
+  {
+   "key": "breeding/inherited-ability-and-nature",
+   "options": [
+    "P_ABILITY_INHERITANCE",
+    "P_NATURE_INHERITANCE"
+   ],
+   "statuses": {
+    "P_ABILITY_INHERITANCE": "dynamic",
+    "P_NATURE_INHERITANCE": "dynamic"
+   },
+   "how": "game.Config.ConfigureNamed(\"P_ABILITY_INHERITANCE\", \"GEN_x\") and (\"P_NATURE_INHERITANCE\", \"GEN_x\").",
+   "confidence": "high",
+   "notes": ""
+  },
+  {
+   "key": "breeding/level-one-hatchlings",
+   "options": [
+    "P_EGG_HATCH_LEVEL"
+   ],
+   "statuses": {
+    "P_EGG_HATCH_LEVEL": "dynamic"
+   },
+   "how": "game.Config.ConfigureNamed(\"P_EGG_HATCH_LEVEL\", \"GEN_4\")+ hatches at level 1.",
+   "confidence": "high",
+   "notes": ""
+  },
+  {
+   "key": "breeding/incense-baby-rules",
+   "options": [
+    "P_INCENSE_BREEDING"
+   ],
+   "statuses": {
+    "P_INCENSE_BREEDING": "dynamic"
+   },
+   "how": "game.Config.ConfigureNamed(\"P_INCENSE_BREEDING\", \"GEN_9\")+ drops the incense requirement.",
+   "confidence": "high",
+   "notes": ""
+  },
+  {
+   "key": "summary/individual-value-and-effort-value-display",
+   "options": [
+    "P_SUMMARY_SCREEN_IV_EV_INFO",
+    "P_SUMMARY_SCREEN_IV_EV_VALUES",
+    "P_SUMMARY_SCREEN_IV_EV_BOX_ONLY",
+    "P_SUMMARY_SCREEN_IV_HYPERTRAIN",
+    "P_SUMMARY_SCREEN_IV_EV_TILESET",
+    "P_SUMMARY_SCREEN_IV_ONLY",
+    "P_SUMMARY_SCREEN_EV_ONLY",
+    "P_FLAG_SUMMARY_SCREEN_IV_EV_INFO"
+   ],
+   "statuses": {
+    "P_SUMMARY_SCREEN_IV_EV_INFO": "dynamic",
+    "P_SUMMARY_SCREEN_IV_EV_VALUES": "dynamic",
+    "P_SUMMARY_SCREEN_IV_EV_BOX_ONLY": "dynamic",
+    "P_SUMMARY_SCREEN_IV_HYPERTRAIN": "dynamic",
+    "P_SUMMARY_SCREEN_IV_EV_TILESET": "dynamic",
+    "P_SUMMARY_SCREEN_IV_ONLY": "dynamic",
+    "P_SUMMARY_SCREEN_EV_ONLY": "dynamic",
+    "P_FLAG_SUMMARY_SCREEN_IV_EV_INFO": "dynamic"
+   },
+   "how": "game.Config.ConfigureNamed(\"P_SUMMARY_SCREEN_IV_EV_INFO\", \"TRUE\") (or bind P_FLAG_SUMMARY_SCREEN_IV_EV_INFO); the other P_SUMMARY_SCREEN_IV_* options pick values/letters, box-only, IV-only/EV-only.",
+   "confidence": "high",
+   "notes": "Already qualified."
+  },
+  {
+   "key": "summary/nature-stat-colors",
+   "options": [
+    "P_SUMMARY_SCREEN_NATURE_COLORS"
+   ],
+   "statuses": {
+    "P_SUMMARY_SCREEN_NATURE_COLORS": "dynamic"
+   },
+   "how": "game.Config.ConfigureNamed(\"P_SUMMARY_SCREEN_NATURE_COLORS\", \"TRUE\"/\"FALSE\").",
+   "confidence": "high",
+   "notes": "Already qualified."
+  },
+  {
+   "key": "summary/rename-from-the-summary-screen",
+   "options": [
+    "P_SUMMARY_SCREEN_RENAME"
+   ],
+   "statuses": {
+    "P_SUMMARY_SCREEN_RENAME": "dynamic"
+   },
+   "how": "game.Config.ConfigureNamed(\"P_SUMMARY_SCREEN_RENAME\", \"TRUE\"/\"FALSE\").",
+   "confidence": "high",
+   "notes": "Already qualified."
+  },
+  {
+   "key": "summary/contest-information-and-dynamic-move-types",
+   "options": [
+    "C_HIDE_CONTEST_DATA",
+    "P_SHOW_DYNAMIC_TYPES"
+   ],
+   "statuses": {
+    "C_HIDE_CONTEST_DATA": "dynamic",
+    "P_SHOW_DYNAMIC_TYPES": "dynamic"
+   },
+   "how": "game.Config.ConfigureNamed(\"C_HIDE_CONTEST_DATA\", \"TRUE\") hides Contest data; ConfigureNamed(\"P_SHOW_DYNAMIC_TYPES\", \"TRUE\") shows context-dependent move types.",
+   "confidence": "high",
+   "notes": ""
+  },
+  {
+   "key": "hgss/dark-mode-and-text-style",
+   "options": [
+    "HGSS_DARK_MODE",
+    "HGSS_DECAPPED",
+    "POKEDEX_PLUS_HGSS"
+   ],
+   "statuses": {
+    "HGSS_DARK_MODE": "dynamic",
+    "HGSS_DECAPPED": "dynamic",
+    "POKEDEX_PLUS_HGSS": "dynamic"
+   },
+   "how": "game.Config.ConfigureNamed(\"POKEDEX_PLUS_HGSS\", \"TRUE\") to use the HGSS dex, then ConfigureNamed(\"HGSS_DARK_MODE\", \"TRUE\") and/or (\"HGSS_DECAPPED\", \"TRUE\").",
+   "confidence": "high",
+   "notes": "POKEDEX_PLUS_HGSS is the prerequisite policy, included so the feature is visible."
+  },
+  {
+   "key": "hgss/pokedex-visibility-and-sorting",
+   "options": [
+    "HGSS_HIDE_UNSEEN_EVOLUTION_NAMES",
+    "HGSS_HIDE_UNOWNED_EVOLUTION_METHODS",
+    "HGSS_SORT_TMS_BY_NUM",
+    "HGSS_SHOW_EGG_MOVES_FOR_EVOS",
+    "POKEDEX_PLUS_HGSS"
+   ],
+   "statuses": {
+    "HGSS_HIDE_UNSEEN_EVOLUTION_NAMES": "dynamic",
+    "HGSS_HIDE_UNOWNED_EVOLUTION_METHODS": "dynamic",
+    "HGSS_SORT_TMS_BY_NUM": "dynamic",
+    "HGSS_SHOW_EGG_MOVES_FOR_EVOS": "dynamic",
+    "POKEDEX_PLUS_HGSS": "dynamic"
+   },
+   "how": "With POKEDEX_PLUS_HGSS on, ConfigureNamed each HGSS_* option to \"TRUE\".",
+   "confidence": "high",
+   "notes": "HGSS_SORT_TMS_BY_NUM selects a prebuilt teachable-learnset variant (pokemon.c:3212 variants[2][2])."
+  },
+  {
+   "key": "overworld-mechanics/defog-as-a-field-move",
+   "options": [
+    "OW_DEFOG_FIELD_MOVE"
+   ],
+   "statuses": {
+    "OW_DEFOG_FIELD_MOVE": "dynamic"
+   },
+   "how": "game.Config.ConfigureNamed(\"OW_DEFOG_FIELD_MOVE\", \"TRUE\").",
+   "confidence": "high",
+   "notes": ""
+  },
+  {
+   "key": "overworld-mechanics/rock-climb-field-action",
+   "options": [
+    "OW_ROCK_CLIMB_FIELD_MOVE"
+   ],
+   "statuses": {
+    "OW_ROCK_CLIMB_FIELD_MOVE": "dynamic"
+   },
+   "how": "game.Config.ConfigureNamed(\"OW_ROCK_CLIMB_FIELD_MOVE\", \"TRUE\").",
+   "confidence": "high",
+   "notes": "Needs maps with Rock Climb metatiles to be useful."
+  },
+  {
+   "key": "overworld-mechanics/rock-smash-items",
+   "options": [
+    "OW_ROCK_SMASH_ITEMS",
+    "OW_ROCK_SMASH_ITEMS_USE_DEFAULT_CHANCE"
+   ],
+   "statuses": {
+    "OW_ROCK_SMASH_ITEMS": "dynamic",
+    "OW_ROCK_SMASH_ITEMS_USE_DEFAULT_CHANCE": "dynamic"
+   },
+   "how": "game.Config.ConfigureNamed(\"OW_ROCK_SMASH_ITEMS\", \"GEN_x\"); with GEN_4, OW_ROCK_SMASH_ITEMS_USE_DEFAULT_CHANCE is the chance of an item.",
+   "confidence": "medium",
+   "notes": ""
+  },
+  {
+   "key": "overworld-mechanics/run-indoors",
+   "options": [
+    "OW_RUNNING_INDOORS"
+   ],
+   "statuses": {
+    "OW_RUNNING_INDOORS": "dynamic"
+   },
+   "how": "game.Config.ConfigureNamed(\"OW_RUNNING_INDOORS\", \"GEN_4\")+ allows running indoors.",
+   "confidence": "high",
+   "notes": ""
+  },
+  {
+   "key": "overworld-mechanics/modern-repel-prompt-and-lures",
+   "options": [
+    "I_REPEL_LURE_MENU",
+    "VAR_LAST_REPEL_LURE_USED",
+    "I_REPEL_INCLUDE_FAINTED"
+   ],
+   "statuses": {
+    "I_REPEL_LURE_MENU": "dynamic",
+    "VAR_LAST_REPEL_LURE_USED": "dynamic",
+    "I_REPEL_INCLUDE_FAINTED": "dynamic"
+   },
+   "how": "game.Config.ConfigureNamed(\"I_REPEL_LURE_MENU\", \"TRUE\") and bind VAR_LAST_REPEL_LURE_USED (\"TRUE\") for the repeat prompt; I_REPEL_INCLUDE_FAINTED picks the level rule.",
+   "confidence": "high",
+   "notes": "Lure items themselves are always present."
+  },
+  {
+   "key": "overworld-mechanics/poison-outside-battle",
+   "options": [
+    "OW_POISON_DAMAGE"
+   ],
+   "statuses": {
+    "OW_POISON_DAMAGE": "dynamic"
+   },
+   "how": "game.Config.ConfigureNamed(\"OW_POISON_DAMAGE\", \"GEN_3\"/\"GEN_4\"/\"GEN_5\").",
+   "confidence": "high",
+   "notes": ""
+  },
+  {
+   "key": "overworld-mechanics/quick-wild-battle-actions",
+   "options": [
+    "B_QUICK_MOVE_CURSOR_TO_RUN",
+    "B_RUN_TRAINER_BATTLE"
+   ],
+   "statuses": {
+    "B_QUICK_MOVE_CURSOR_TO_RUN": "dynamic",
+    "B_RUN_TRAINER_BATTLE": "dynamic"
+   },
+   "how": "game.Config.ConfigureNamed(\"B_QUICK_MOVE_CURSOR_TO_RUN\", \"TRUE\"); B_RUN_TRAINER_BATTLE allows fleeing trainer battles.",
+   "confidence": "medium",
+   "notes": "Description is vague; B_RUN_TRAINER_BATTLE concerns trainer battles, not wild. Overlaps battle-pacing/shortcut-to-run."
+  },
+  {
+   "key": "overworld-mechanics/whiteout-message",
+   "options": [
+    "OW_WHITEOUT_CUTSCENE"
+   ],
+   "statuses": {
+    "OW_WHITEOUT_CUTSCENE": "dynamic"
+   },
+   "how": "game.Config.ConfigureNamed(\"OW_WHITEOUT_CUTSCENE\", \"GEN_4\")+ shows the FRLG+/Gen4 message and cutscene.",
+   "confidence": "high",
+   "notes": ""
+  },
+  {
+   "key": "object-palettes/dynamic-overworld-palettes",
+   "options": [],
+   "statuses": {},
+   "how": "Not configurable: DOWP is always compiled in.",
+   "confidence": "high",
+   "notes": "NO CONFIG OPTION. Dynamic overworld palettes are unconditional in 1.17.1 (FEATURES.md:78). OW_PKMN_OBJECTS_SHARE_PALETTES is a different feature."
+  },
+  {
+   "key": "dns/time-of-day-tint",
+   "options": [
+    "OW_ENABLE_DNS"
+   ],
+   "statuses": {
+    "OW_ENABLE_DNS": "dynamic"
+   },
+   "how": "game.Config.ConfigureNamed(\"OW_ENABLE_DNS\", \"TRUE\"/\"FALSE\") (default TRUE).",
+   "confidence": "high",
+   "notes": ""
+  },
+  {
+   "key": "dns/glowing-lamps-and-windows",
+   "options": [],
+   "statuses": {},
+   "how": "No dedicated option; it follows the master switch OW_ENABLE_DNS (ConfigureNamed(\"OW_ENABLE_DNS\", \"TRUE\")) and palette light data.",
+   "confidence": "high",
+   "notes": "NO DEDICATED CONFIG OPTION. Light-emitting colours are palette data, gated only by OW_ENABLE_DNS through MapHasNaturalLight() (src/overworld.c:1832).",
+   "masterSwitch": {
+    "OW_ENABLE_DNS": "dynamic"
+   }
+  },
+  {
+   "key": "dns/night-palettes",
+   "options": [],
+   "statuses": {},
+   "how": "No dedicated option; it follows the master switch OW_ENABLE_DNS and per-tileset night palette data.",
+   "confidence": "high",
+   "notes": "NO DEDICATED CONFIG OPTION. Alternate palettes are tileset data applied in src/overworld.c, gated by OW_ENABLE_DNS via MapHasNaturalLight().",
+   "masterSwitch": {
+    "OW_ENABLE_DNS": "dynamic"
+   }
+  },
+  {
+   "key": "dns/lighting-and-shadow-controls",
+   "options": [
+    "OW_OBJECT_VANILLA_SHADOWS",
+    "OW_SHADOW_INTENSITY",
+    "OW_OBJECT_SUBPRIORITY"
+   ],
+   "statuses": {
+    "OW_OBJECT_VANILLA_SHADOWS": "dynamic",
+    "OW_SHADOW_INTENSITY": "dynamic-except-build-checks",
+    "OW_OBJECT_SUBPRIORITY": "dynamic"
+   },
+   "how": "game.Config.ConfigureNamed(\"OW_OBJECT_VANILLA_SHADOWS\", \"TRUE\"/\"FALSE\") and Configure(\"OW_SHADOW_INTENSITY\", 0..16).",
+   "confidence": "medium",
+   "notes": "Which maps suppress shadows/lighting is code (CurrentMapHasShadows, MapHasNaturalLight), not config. OW_OBJECT_SUBPRIORITY is a sprite-ordering number, weakly related."
+  },
+  {
+   "key": "map-popups/black-white-style-location-popup",
+   "options": [
+    "OW_POPUP_GENERATION"
+   ],
+   "statuses": {
+    "OW_POPUP_GENERATION": "dynamic"
+   },
+   "how": "game.Config.ConfigureNamed(\"OW_POPUP_GENERATION\", \"GEN_5\") selects the BW-style popup.",
+   "confidence": "high",
+   "notes": ""
+  },
+  {
+   "key": "map-popups/popup-theme-and-blending",
+   "options": [
+    "OW_POPUP_BW_COLOR",
+    "OW_POPUP_BW_ALPHA_BLEND"
+   ],
+   "statuses": {
+    "OW_POPUP_BW_COLOR": "dynamic",
+    "OW_POPUP_BW_ALPHA_BLEND": "dynamic"
+   },
+   "how": "game.Config.ConfigureNamed(\"OW_POPUP_BW_COLOR\", \"OW_POPUP_BW_COLOR_BLACK\"/\"_WHITE\") and (\"OW_POPUP_BW_ALPHA_BLEND\", \"TRUE\").",
+   "confidence": "high",
+   "notes": "Only meaningful with OW_POPUP_GENERATION = GEN_5."
+  },
+  {
+   "key": "map-popups/time-display-and-repeated-entry-behavior",
+   "options": [
+    "OW_POPUP_BW_TIME_MODE",
+    "OW_HIDE_REPEAT_MAP_POPUP"
+   ],
+   "statuses": {
+    "OW_POPUP_BW_TIME_MODE": "dynamic",
+    "OW_HIDE_REPEAT_MAP_POPUP": "dynamic"
+   },
+   "how": "game.Config.ConfigureNamed(\"OW_POPUP_BW_TIME_MODE\", \"OW_POPUP_BW_TIME_12_HR\"/\"_24_HR\"/\"_NONE\") and (\"OW_HIDE_REPEAT_MAP_POPUP\", \"TRUE\").",
+   "confidence": "high",
+   "notes": ""
+  },
+  {
+   "key": "item-descriptions/show-every-pickup-description",
+   "options": [
+    "OW_SHOW_ITEM_DESCRIPTIONS"
+   ],
+   "statuses": {
+    "OW_SHOW_ITEM_DESCRIPTIONS": "dynamic"
+   },
+   "how": "game.Config.ConfigureNamed(\"OW_SHOW_ITEM_DESCRIPTIONS\", \"OW_ITEM_DESCRIPTIONS_ALWAYS\").",
+   "confidence": "high",
+   "notes": ""
+  },
+  {
+   "key": "item-descriptions/show-a-description-only-the-first-time",
+   "options": [
+    "OW_SHOW_ITEM_DESCRIPTIONS"
+   ],
+   "statuses": {
+    "OW_SHOW_ITEM_DESCRIPTIONS": "dynamic"
+   },
+   "how": "game.Config.ConfigureNamed(\"OW_SHOW_ITEM_DESCRIPTIONS\", \"OW_ITEM_DESCRIPTIONS_FIRST_TIME\").",
+   "confidence": "high",
+   "notes": "Upstream FIRST_TIME adds SaveBlock3.itemFlags under #if (global.h:271); ADMG keeps the default OFF layout and uses the feature-state bridge for the seen flags (admg_feature_settings.c:60)."
+  },
+  {
+   "key": "item-descriptions/pickup-item-icon",
+   "options": [
+    "OW_SHOW_ITEM_DESCRIPTIONS"
+   ],
+   "statuses": {
+    "OW_SHOW_ITEM_DESCRIPTIONS": "dynamic"
+   },
+   "how": "game.Config.ConfigureNamed(\"OW_SHOW_ITEM_DESCRIPTIONS\", ALWAYS or FIRST_TIME); the icon is part of the same description box.",
+   "confidence": "medium",
+   "notes": "No separate icon option."
+  },
+  {
+   "key": "item-descriptions/script-controlled-show-and-hide",
+   "options": [
+    "OW_SHOW_ITEM_DESCRIPTIONS"
+   ],
+   "statuses": {
+    "OW_SHOW_ITEM_DESCRIPTIONS": "dynamic"
+   },
+   "how": "game.Config.ConfigureNamed(\"OW_SHOW_ITEM_DESCRIPTIONS\", non-OFF); scripts then use showitemdescription/hideitemdescription.",
+   "confidence": "medium",
+   "notes": "The script macros are always assembled; their natives check the routed setting (ADMG_ItemDescriptionsEnabled)."
+  },
+  {
+   "key": "bindings/disable-wild-encounters",
+   "options": [
+    "WE_FLAG_NO_ENCOUNTER"
+   ],
+   "statuses": {
+    "WE_FLAG_NO_ENCOUNTER": "dynamic"
+   },
+   "how": "game.Config.ConfigureNamed(\"WE_FLAG_NO_ENCOUNTER\", \"TRUE\") binds the reserved flag; setting it disables wild encounters.",
+   "confidence": "high",
+   "notes": ""
+  },
+  {
+   "key": "bindings/disable-trainer-sight-battles",
+   "options": [
+    "OW_FLAG_NO_TRAINER_SEE"
+   ],
+   "statuses": {
+    "OW_FLAG_NO_TRAINER_SEE": "dynamic"
+   },
+   "how": "game.Config.ConfigureNamed(\"OW_FLAG_NO_TRAINER_SEE\", \"TRUE\") binds the reserved flag.",
+   "confidence": "high",
+   "notes": ""
+  },
+  {
+   "key": "bindings/force-or-prevent-shiny-encounters",
+   "options": [
+    "P_FLAG_FORCE_SHINY",
+    "P_FLAG_FORCE_NO_SHINY"
+   ],
+   "statuses": {
+    "P_FLAG_FORCE_SHINY": "dynamic",
+    "P_FLAG_FORCE_NO_SHINY": "dynamic"
+   },
+   "how": "game.Config.ConfigureNamed(\"P_FLAG_FORCE_SHINY\" / \"P_FLAG_FORCE_NO_SHINY\", \"TRUE\") binds the reserved flags.",
+   "confidence": "high",
+   "notes": ""
+  },
+  {
+   "key": "bindings/running-and-capture-restrictions",
+   "options": [
+    "WE_FLAG_NO_RUNNING",
+    "WE_FLAG_NO_CATCHING",
+    "B_VAR_NO_BAG_USE"
+   ],
+   "statuses": {
+    "WE_FLAG_NO_RUNNING": "dynamic",
+    "WE_FLAG_NO_CATCHING": "dynamic",
+    "B_VAR_NO_BAG_USE": "dynamic"
+   },
+   "how": "game.Config.ConfigureNamed each binding to \"TRUE\"; scripts set the flags / the var (1 trainer, 2 all battles).",
+   "confidence": "high",
+   "notes": ""
+  },
+  {
+   "key": "bindings/difficulty-and-battle-mode-controls",
+   "options": [
+    "B_VAR_DIFFICULTY",
+    "B_FLAG_INVERSE_BATTLE",
+    "B_FLAG_SKY_BATTLE",
+    "B_VAR_SKY_BATTLE",
+    "B_FLAG_DYNAMAX_BATTLE",
+    "B_FLAG_TERA_ORB_CHARGED",
+    "B_FLAG_TERA_ORB_NO_COST"
+   ],
+   "statuses": {
+    "B_VAR_DIFFICULTY": "dynamic",
+    "B_FLAG_INVERSE_BATTLE": "dynamic",
+    "B_FLAG_SKY_BATTLE": "dynamic",
+    "B_VAR_SKY_BATTLE": "dynamic",
+    "B_FLAG_DYNAMAX_BATTLE": "dynamic",
+    "B_FLAG_TERA_ORB_CHARGED": "dynamic",
+    "B_FLAG_TERA_ORB_NO_COST": "dynamic"
+   },
+   "how": "game.Config.ConfigureNamed each binding to \"TRUE\" to bind its reserved flag/var.",
+   "confidence": "high",
+   "notes": "B_TERA_ORB_ALWAYS_CHARGED (extra, dynamic) is an always-on alternative to the Tera Orb flag."
+  },
+  {
+   "key": "bindings/field-feature-controls",
+   "options": [
+    "OW_FLAG_POKE_RIDER",
+    "OW_FLAG_PAUSE_TIME",
+    "OW_FLAG_NO_COLLISION",
+    "OW_FLAG_MOVE_UNION_ROOM_CHECK",
+    "I_ORAS_DOWSING_FLAG",
+    "B_FLAG_FOLLOWERS_DISABLED",
+    "FLAG_TEXT_SPEED_INSTANT",
+    "WE_OWE_FLAG_DISABLED",
+    "FNPC_FLAG_HEAL_AFTER_FOLLOWER_BATTLE",
+    "FNPC_FLAG_PARTNER_WILD_BATTLES",
+    "P_FLAG_EGG_MOVES",
+    "P_FLAG_TUTOR_MOVES"
+   ],
+   "statuses": {
+    "OW_FLAG_POKE_RIDER": "dynamic",
+    "OW_FLAG_PAUSE_TIME": "dynamic-except-build-checks",
+    "OW_FLAG_NO_COLLISION": "dynamic",
+    "OW_FLAG_MOVE_UNION_ROOM_CHECK": "dynamic",
+    "I_ORAS_DOWSING_FLAG": "dynamic",
+    "B_FLAG_FOLLOWERS_DISABLED": "dynamic-except-build-checks",
+    "FLAG_TEXT_SPEED_INSTANT": "dynamic",
+    "WE_OWE_FLAG_DISABLED": "dynamic",
+    "FNPC_FLAG_HEAL_AFTER_FOLLOWER_BATTLE": "dynamic",
+    "FNPC_FLAG_PARTNER_WILD_BATTLES": "dynamic",
+    "P_FLAG_EGG_MOVES": "dynamic",
+    "P_FLAG_TUTOR_MOVES": "dynamic"
+   },
+   "how": "game.Config.ConfigureNamed each OW_FLAG_* / feature flag binding to \"TRUE\".",
+   "confidence": "medium",
+   "notes": "Catch-all group: list is the field-system flag bindings from the prior classification; membership is a judgement call."
+  },
+  {
+   "key": "time-encounters/morning-day-evening-and-night-tables",
+   "options": [
+    "OW_TIME_OF_DAY_ENCOUNTERS",
+    "OW_TIMES_OF_DAY"
+   ],
+   "statuses": {
+    "OW_TIME_OF_DAY_ENCOUNTERS": "dynamic",
+    "OW_TIMES_OF_DAY": "dynamic"
+   },
+   "how": "game.Config.ConfigureNamed(\"OW_TIME_OF_DAY_ENCOUNTERS\", \"TRUE\"); OW_TIMES_OF_DAY picks when periods change.",
+   "confidence": "high",
+   "notes": "The shipped wild_encounters.json has no time-specific tables, so data is also needed."
+  },
+  {
+   "key": "time-encounters/separate-encounter-categories",
+   "options": [
+    "OW_TIME_OF_DAY_ENCOUNTERS"
+   ],
+   "statuses": {
+    "OW_TIME_OF_DAY_ENCOUNTERS": "dynamic"
+   },
+   "how": "game.Config.ConfigureNamed(\"OW_TIME_OF_DAY_ENCOUNTERS\", \"TRUE\"); categories are per-table data.",
+   "confidence": "medium",
+   "notes": "No per-category option; categories come from encounter data."
+  },
+  {
+   "key": "time-encounters/missing-table-fallback",
+   "options": [
+    "OW_TIME_OF_DAY_DISABLE_FALLBACK",
+    "OW_TIME_OF_DAY_FALLBACK"
+   ],
+   "statuses": {
+    "OW_TIME_OF_DAY_DISABLE_FALLBACK": "dynamic",
+    "OW_TIME_OF_DAY_FALLBACK": "dynamic"
+   },
+   "how": "game.Config.ConfigureNamed(\"OW_TIME_OF_DAY_DISABLE_FALLBACK\", \"TRUE\") for no encounters, or set OW_TIME_OF_DAY_FALLBACK to a TIME_* value.",
+   "confidence": "high",
+   "notes": ""
+  },
+  {
+   "key": "nameboxes/size-and-color-settings",
+   "options": [
+    "OW_NAME_BOX_USE_DYNAMIC_WIDTH",
+    "OW_NAME_BOX_DEFAULT_WIDTH",
+    "OW_NAME_BOX_DEFAULT_HEIGHT",
+    "OW_NAME_BOX_FOREGROUND_COLOR",
+    "OW_NAME_BOX_SHADOW_COLOR",
+    "OW_NAME_BOX_NPC_TRAINER"
+   ],
+   "statuses": {
+    "OW_NAME_BOX_USE_DYNAMIC_WIDTH": "dynamic",
+    "OW_NAME_BOX_DEFAULT_WIDTH": "dynamic",
+    "OW_NAME_BOX_DEFAULT_HEIGHT": "dynamic",
+    "OW_NAME_BOX_FOREGROUND_COLOR": "dynamic",
+    "OW_NAME_BOX_SHADOW_COLOR": "dynamic",
+    "OW_NAME_BOX_NPC_TRAINER": "dynamic"
+   },
+   "how": "game.Config.ConfigureNamed/Configure each OW_NAME_BOX_* option.",
+   "confidence": "high",
+   "notes": ""
+  },
+  {
+   "key": "nameboxes/suppress-a-name-box",
+   "options": [
+    "OW_FLAG_SUPPRESS_NAME_BOX"
+   ],
+   "statuses": {
+    "OW_FLAG_SUPPRESS_NAME_BOX": "dynamic"
+   },
+   "how": "game.Config.ConfigureNamed(\"OW_FLAG_SUPPRESS_NAME_BOX\", \"TRUE\") binds the reserved flag.",
+   "confidence": "high",
+   "notes": ""
+  },
+  {
+   "key": "vs-seeker/charge-the-vs-seeker",
+   "options": [
+    "I_VS_SEEKER_CHARGING"
+   ],
+   "statuses": {
+    "I_VS_SEEKER_CHARGING": "dynamic"
+   },
+   "how": "game.Config.ConfigureNamed(\"I_VS_SEEKER_CHARGING\", \"TRUE\") binds the reserved flag/var that enables the Vs. Seeker charge.",
+   "confidence": "high",
+   "notes": "Comment calls it a flag; the triage note says a var. OW_REMATCH_BADGE_COUNT gates rematches separately."
+  },
+  {
+   "key": "teachable/tm-literacy-policy",
+   "options": [
+    "P_TM_LITERACY"
+   ],
+   "statuses": {
+    "P_TM_LITERACY": "dynamic"
+   },
+   "how": "game.Config.ConfigureNamed(\"P_TM_LITERACY\", \"GEN_6\")+ for TM literacy, GEN_5 or lower to turn it off.",
+   "confidence": "high",
+   "notes": "Implemented by choosing one of the prebuilt teachable-learnset variants (pokemon.c:3212-3220), so it is selectable."
+  },
+  {
+   "key": "hp-percent/enemy-hp-percentage-text",
+   "options": [
+    "B_HP_PERCENTAGE_DISPLAY"
+   ],
+   "statuses": {
+    "B_HP_PERCENTAGE_DISPLAY": "dynamic"
+   },
+   "how": "game.Config.ConfigureNamed(\"B_HP_PERCENTAGE_DISPLAY\", \"TRUE\").",
+   "confidence": "high",
+   "notes": "Already qualified."
+  },
+  {
+   "key": "hp-percent/compatible-healthbox-layout",
+   "options": [
+    "B_HP_PERCENTAGE_DISPLAY"
+   ],
+   "statuses": {
+    "B_HP_PERCENTAGE_DISPLAY": "dynamic"
+   },
+   "how": "game.Config.ConfigureNamed(\"B_HP_PERCENTAGE_DISPLAY\", \"TRUE\") (same switch drives the layout).",
+   "confidence": "high",
+   "notes": ""
+  },
+  {
+   "key": "fishing-bonuses/follower-friendship-fishing-bonus",
+   "options": [
+    "I_FISHING_FOLLOWER_BOOST"
+   ],
+   "statuses": {
+    "I_FISHING_FOLLOWER_BOOST": "dynamic"
+   },
+   "how": "game.Config.ConfigureNamed(\"I_FISHING_FOLLOWER_BOOST\", \"TRUE\").",
+   "confidence": "high",
+   "notes": "Needs followers (OW_FOLLOWERS_ENABLED) to matter."
+  },
+  {
+   "key": "fishing-bonuses/proximity-and-time-bonuses",
+   "options": [
+    "I_FISHING_PROXIMITY",
+    "I_FISHING_TIME_OF_DAY_BOOST"
+   ],
+   "statuses": {
+    "I_FISHING_PROXIMITY": "dynamic",
+    "I_FISHING_TIME_OF_DAY_BOOST": "dynamic"
+   },
+   "how": "game.Config.ConfigureNamed(\"I_FISHING_PROXIMITY\", \"TRUE\") and/or (\"I_FISHING_TIME_OF_DAY_BOOST\", \"TRUE\").",
+   "confidence": "high",
+   "notes": ""
+  },
+  {
+   "key": "fishing-bonuses/old-style-and-generation-iii-fishing",
+   "options": [
+    "I_FISHING_MINIGAME"
+   ],
+   "statuses": {
+    "I_FISHING_MINIGAME": "dynamic"
+   },
+   "how": "game.Config.ConfigureNamed(\"I_FISHING_MINIGAME\", \"GEN_1\"/\"GEN_2\"/\"GEN_3\") (only Gen1/2 and Gen3 minigames exist).",
+   "confidence": "high",
+   "notes": ""
+  },
+  {
+   "key": "fishing-bonuses/bite-environment-and-ability-rules",
+   "options": [
+    "I_FISHING_BITE_ODDS",
+    "I_FISHING_ENVIRONMENT",
+    "I_FISHING_STICKY_BOOST"
+   ],
+   "statuses": {
+    "I_FISHING_BITE_ODDS": "dynamic",
+    "I_FISHING_ENVIRONMENT": "dynamic",
+    "I_FISHING_STICKY_BOOST": "dynamic"
+   },
+   "how": "game.Config.ConfigureNamed each to \"GEN_x\".",
+   "confidence": "high",
+   "notes": ""
+  }
+ ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "pass-check",
+  "game_id": "emerald-expansion",
+  "display_name": "Pass Check",
+  "version": "1.0.0",
+  "authors": [
+    "ADMG-101"
+  ],
+  "minimum_recomp_version": "0.1.0",
+  "short_description": "Verification: a scanline PostProcess pass and a coloured-border Overlay pass.",
+  "description": "Development verification of render passes. It provides a PostProcess pass that darkens every other row of the picture at its displayed size and an Overlay pass that draws a 4-pixel red border around the whole window. Both are runtime-only: they use no game SDK and change no game state.",
+  "dependencies": [],
+  "enabled_by_default": true
+}

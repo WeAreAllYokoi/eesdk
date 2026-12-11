@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- The event script library mod another mod's script calls. References, checks and packaging come from ../Directory.Build.props. -->
+  <PropertyGroup>
+    <AssemblyName>script-check-lib</AssemblyName>
+    <RootNamespace>EmeraldExpansion.SdkExamples.ScriptCheckLib</RootNamespace>
+    <Version>1.0.0</Version>
+  </PropertyGroup>
+
+</Project>

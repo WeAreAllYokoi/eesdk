@@ -1,0 +1,28 @@
+{
+  "id": "flag-milestones",
+  "game_id": "emerald-expansion",
+  "display_name": "Flag Milestones",
+  "version": "1.0.0",
+  "authors": [
+    "ADMG-101"
+  ],
+  "minimum_recomp_version": "0.1.0",
+  "short_description": "Reserves a free saved flag and sets it the first time you enter a map.",
+  "description": "An example of the Emerald Expansion mod SDK. It reserves FLAG_UNUSED_0x91F, a saved flag nothing in the build uses, and sets it with the game's own FlagSet the first time you enter a map, once the field is idle. When you continue a save it logs whether the flag is already set. The flag is part of your GBA save: ADMG reserves no save space for mods, so a future build may give the flag a use.",
+  "dependencies": [
+    "emerald-expansion-sdk:^0.2.0"
+  ],
+  "requires": {
+    "constants": [
+      "FLAG_UNUSED_0x91F"
+    ],
+    "capabilities": [
+      "sdk.flags",
+      "sdk.events.continue",
+      "sdk.events.map",
+      "sdk.events.flags",
+      "sdk.field-boundary"
+    ]
+  },
+  "enabled_by_default": true
+}

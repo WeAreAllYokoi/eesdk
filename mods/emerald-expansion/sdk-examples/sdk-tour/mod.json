@@ -1,0 +1,43 @@
+{
+  "id": "sdk-tour",
+  "game_id": "emerald-expansion",
+  "display_name": "SDK Tour",
+  "version": "1.0.0",
+  "authors": [
+    "ADMG-101"
+  ],
+  "minimum_recomp_version": "0.1.0",
+  "short_description": "Logs the game's moments and your party through the Emerald Expansion SDK.",
+  "description": "An example of the Emerald Expansion mod SDK. It logs the addresses the SDK resolved in the running build, then the save being read, continuing, a new game, every map you enter, every Pokémon the game creates and every save, each with your party as the game holds it. It changes nothing in the game. Its lines are in the host log.",
+  "dependencies": [
+    "emerald-expansion-sdk:^0.2.0"
+  ],
+  "requires": {
+    "symbols": [
+      "gMain",
+      "gSaveBlock1Ptr",
+      "gSaveBlock2Ptr",
+      "gObjectEvents",
+      "gPlayerAvatar",
+      "gMapHeader",
+      "gSprites",
+      "gParties",
+      "gPartiesCount",
+      "gSpeciesInfo",
+      "gMovesInfo",
+      "gTypesInfo",
+      "CB2_Overworld"
+    ],
+    "capabilities": [
+      "sdk.events.save",
+      "sdk.events.continue",
+      "sdk.events.new-game",
+      "sdk.events.map",
+      "sdk.events.mon-created",
+      "sdk.party",
+      "sdk.world",
+      "sdk.data"
+    ]
+  },
+  "enabled_by_default": true
+}

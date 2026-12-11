@@ -1,0 +1,25 @@
+<Project TreatAsLocalProperty="AdmgPlatformRoot">
+  <!--
+    Where the ADMG-101 platform is. The SDK and the example mods build against the ADMG101.ModApi and ADMG101.Gen3 packages
+    alone, from the ADMG-101 organization's package feed (nuget.config); only the tests run the SDK on the platform
+    itself.
+    The checkout is ADMG-101 at the commit in admg-101.ref. CI checks it out into admg-101/ here, the default; elsewhere,
+    set AdmgPlatformRoot to it, as a property or an environment variable.
+  -->
+  <PropertyGroup>
+    <AdmgPlatformRoot Condition="'$(AdmgPlatformRoot)' == ''">$(MSBuildThisFileDirectory)admg-101/</AdmgPlatformRoot>
+    <AdmgPlatformRoot>$([MSBuild]::EnsureTrailingSlash('$([System.IO.Path]::GetFullPath('$(AdmgPlatformRoot)'))'))</AdmgPlatformRoot>
+    <AdmgRuntimeRoot Condition="'$(AdmgRuntimeRoot)' == ''">$(AdmgPlatformRoot)GBAModernRuntime/</AdmgRuntimeRoot>
+    <AdmgRecompRoot Condition="'$(AdmgRecompRoot)' == ''">$(AdmgPlatformRoot)gbarecomp/</AdmgRecompRoot>
+    <!-- The example mods' Directory.Build.props imports this file only where MSBuild has not already -->
+    <AdmgRepositoryPropsImported>true</AdmgRepositoryPropsImported>
+    <!-- The contract packages' exact versions. The tests also build the platform checkout's own ModApi, so
+         Directory.Build.targets stops them unless the checkout declares the same ModApi version. -->
+    <AdmgModApiVersion>0.1.10</AdmgModApiVersion>
+    <AdmgGen3Version>0.2.0</AdmgGen3Version>
+    <!-- Packages restore here, not into the machine-wide cache, which can hold copies of ModApi and Gen3 packed
+         locally: a local copy under a published version would be used instead of the feed's. TreatAsLocalProperty above
+         lets the slash be added to an AdmgPlatformRoot given on the command line. -->
+    <RestorePackagesPath>$(MSBuildThisFileDirectory)artifacts/nuget/</RestorePackagesPath>
+  </PropertyGroup>
+</Project>

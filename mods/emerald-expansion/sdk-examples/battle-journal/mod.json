@@ -1,0 +1,26 @@
+{
+  "id": "battle-journal",
+  "game_id": "emerald-expansion",
+  "display_name": "Battle Journal",
+  "version": "1.0.0",
+  "authors": [
+    "ADMG-101"
+  ],
+  "minimum_recomp_version": "0.1.0",
+  "short_description": "Logs every battle: your opponent's Pokémon and how well your lead's first move works on them.",
+  "description": "An example of the Emerald Expansion mod SDK. When a battle starts it logs the opponent's Pokémon with their levels and types, and how effective your lead's first move is against the first of them, from the game's own move, species and type tables. When a field battle ends it logs the outcome. It changes nothing in the game. Its lines are in the host log.",
+  "dependencies": [
+    "emerald-expansion-sdk:^0.2.0"
+  ],
+  "requires": {
+    "symbols": [
+      "gSpecialVar_Result"
+    ],
+    "capabilities": [
+      "sdk.events.battle",
+      "sdk.party",
+      "sdk.data"
+    ]
+  },
+  "enabled_by_default": true
+}

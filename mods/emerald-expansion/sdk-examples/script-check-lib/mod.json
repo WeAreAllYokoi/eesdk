@@ -1,0 +1,16 @@
+{
+  "id": "script-check-lib",
+  "game_id": "emerald-expansion",
+  "display_name": "Script Check Library",
+  "version": "1.0.0",
+  "authors": [
+    "ADMG-101"
+  ],
+  "minimum_recomp_version": "0.1.0",
+  "short_description": "Verification: a script another mod's script calls by key.",
+  "description": "Development verification of event scripts: script-check-lib:shared calls a script function that sets VAR_TEMP_2 to 42, shows a message and returns to the script that called it.",
+  "dependencies": [
+    "emerald-expansion-sdk:^0.2.0"
+  ],
+  "enabled_by_default": true
+}

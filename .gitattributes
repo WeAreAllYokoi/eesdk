@@ -1,0 +1,8 @@
+# These fixtures are content-hashed; preserve the exact recorded bytes across checkouts.
+tests/EmeraldExpansion.Sdk.Tests/Fixtures/recipe38-feature-records.json -text
+
+# Shell scripts run in bash, which needs LF
+*.sh text eol=lf
+
+# The script builders' test fixtures record the SHA-256 of these files, so their line endings must not change
+tools/sdk-scripts/*.s text eol=lf

@@ -1,0 +1,16 @@
+{
+  "id": "move-effect-check-broken",
+  "game_id": "emerald-expansion",
+  "display_name": "Move Effect Check Broken",
+  "version": "1.0.0",
+  "authors": [
+    "ADMG-101"
+  ],
+  "minimum_recomp_version": "0.1.0",
+  "short_description": "Verification: a battle script function that fails after changing a battler.",
+  "description": "Development verification of battle script function faults: the move FIZZLE's effect calls a function that sets the attacker's Speed stage and throws. The game must stop naming this mod.",
+  "dependencies": [
+    "emerald-expansion-sdk:^0.2.0"
+  ],
+  "enabled_by_default": true
+}

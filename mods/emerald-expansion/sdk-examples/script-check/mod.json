@@ -1,0 +1,17 @@
+{
+  "id": "script-check",
+  "game_id": "emerald-expansion",
+  "display_name": "Script Check",
+  "version": "1.0.0",
+  "authors": [
+    "ADMG-101"
+  ],
+  "minimum_recomp_version": "0.1.0",
+  "short_description": "Verification: an event script that calls C#, another mod's script by key and a missing script.",
+  "description": "Development verification of event scripts on a registry-capable Emerald Expansion build. On first entering Route 101 it runs script-check:greeting at the field boundary: two script functions set the result, the comparison and the context's data and make the script wait a frame, then the script shows a message, calls script-check-lib:shared and sets FLAG_TEMP_1 and VAR_TEMP_1. script-check:orphan calls a script no mod defines, so it is not placed. Every step is logged for the ScriptCheck scenario.",
+  "dependencies": [
+    "emerald-expansion-sdk:^0.2.0",
+    "script-check-lib:^1.0.0"
+  ],
+  "enabled_by_default": true
+}

@@ -1,0 +1,16 @@
+{
+  "id": "behaviour-check-broken",
+  "game_id": "emerald-expansion",
+  "display_name": "Behaviour Check Broken",
+  "version": "1.0.0",
+  "authors": [
+    "ADMG-101"
+  ],
+  "minimum_recomp_version": "0.1.0",
+  "short_description": "Verification: two behaviour providers that throw, one after changing a battler; both are undone and retired.",
+  "description": "Development fault injection for behaviour providers. Its accuracy modifier for SCRATCH throws without changing anything; its damage modifier for SPARK CHARM sets the attacker's HP to 1 and then throws. Each must be retired with the fault recorded, the game's state restored to before the call (the HP back), and the game's own calculation used, with the battle going on.",
+  "dependencies": [
+    "emerald-expansion-sdk:^0.2.0"
+  ],
+  "enabled_by_default": true
+}

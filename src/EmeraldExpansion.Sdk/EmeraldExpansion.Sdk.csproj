@@ -1,0 +1,63 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    The Emerald Expansion mod SDK, a game SDK plugin built on ADMG101.ModApi and ADMG101.Gen3 alone. Mods reference this
+    assembly, ModApi and Gen3, never the prepared EmeraldExpansion.GameFunctions.dll: every symbol and function is resolved by
+    name in the game the host loaded, and every offset and prototype comes from the running build's game API descriptor, which
+    the host hands the plugin, selected by the ROM's SHA-1. Mod packages must not bundle this assembly.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <Version>0.2.9</Version>
+    <RootNamespace>EmeraldExpansion.Sdk</RootNamespace>
+    <!-- The reference package mods compile against (release.yml publishes it); hosts load the plugin package -->
+    <PackageId>EmeraldExpansion.Sdk</PackageId>
+    <Authors>WeAreAllYokoi</Authors>
+    <Description>The Emerald Expansion SDK for ADMG-101 mods. Mods compile against this package and never ship it: the host loads the SDK as a game SDK plugin.</Description>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <ShouldUnsetParentConfigurationAndPlatform>false</ShouldUnsetParentConfigurationAndPlatform>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="ADMG101.ModApi" Version="$(AdmgModApiVersion)" />
+    <PackageReference Include="ADMG101.Gen3" Version="$(AdmgGen3Version)" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- The state layouts of the described builds (ADMG101.Gen3), copied from ADMG-101's target-profiles/state-layouts/ (CC0) -->
+    <EmbeddedResource Include="../../data/state-layouts/emerald-expansion-*-admg101-r*.json" Link="StateLayouts/%(Filename)%(Extension)" LogicalName="EmeraldExpansion.Sdk.StateLayouts.%(Filename)%(Extension)" />
+    <!-- The SDK's cloud edge strip for BalloonJourney's cover (CloudEdgeArt) -->
+    <EmbeddedResource Include="Travel/cloud-edge.png" LogicalName="EmeraldExpansion.Sdk.Travel.cloud-edge.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="EmeraldExpansion.Sdk.Tests" />
+    <InternalsVisibleTo Include="EmeraldExpansion.Recipe38.Tests" />
+    <InternalsVisibleTo Include="EmeraldExpansion.Sdk.SeveralGames.Tests" />
+  </ItemGroup>
+  <!--
+    The SDK reaches the host as a game SDK plugin package: its mod.json and this assembly, stored as the mod's
+    emerald-expansion-sdk.dll as the runtime loads a mod's code, zipped as emerald-expansion-sdk.zip beside the assembly. Mods
+    bind to it by its assembly name once the host has loaded it. The native host carries the package (plugins/) until players
+    get plugins from the Exchange.
+  -->
+  <Target Name="PackagePlugin" AfterTargets="Build">
+    <PropertyGroup>
+      <PluginStaging>$(IntermediateOutputPath)plugin/</PluginStaging>
+    </PropertyGroup>
+    <RemoveDir Directories="$(PluginStaging)" />
+    <Copy SourceFiles="mod.json" DestinationFolder="$(PluginStaging)" />
+    <Copy SourceFiles="@(IntermediateAssembly)" DestinationFiles="$(PluginStaging)emerald-expansion-sdk.dll" />
+    <ZipDirectory SourceDirectory="$(PluginStaging)" DestinationFile="$(OutDir)emerald-expansion-sdk.zip" Overwrite="true" />
+  </Target>
+  <!-- The package's full path, for the host that carries it -->
+  <Target Name="GetPluginPackage" Returns="@(PluginPackage)">
+    <ItemGroup>
+      <PluginPackage Include="$([System.IO.Path]::GetFullPath('$(OutDir)emerald-expansion-sdk.zip'))" />
+    </ItemGroup>
+  </Target>
+  <!-- The SDK must never see the game's code at compile time: Data constants would be baked into it. -->
+  <Target Name="RejectGameAssemblyReference" BeforeTargets="CoreCompile">
+    <Error Condition="'@(ReferencePath->AnyHaveMetadataValue('Filename', 'EmeraldExpansion.GameFunctions'))' == 'true'" Text="EmeraldExpansion.Sdk must not reference EmeraldExpansion.GameFunctions; resolve symbols at run time." />
+  </Target>
+</Project>

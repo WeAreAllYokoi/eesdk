@@ -1,0 +1,35 @@
+<Project>
+  <!-- The platform's rules for references into its runtime (one configuration per runtime project), for the projects that
+       run on it; the SDK and the example mods build the same with or without a checkout -->
+  <Import Project="$(AdmgPlatformRoot)Directory.Build.targets" Condition="'$(EesdkNeedsPlatform)' == 'true' and Exists('$(AdmgPlatformRoot)Directory.Build.targets')" />
+
+  <!--
+    The tests reference ADMG-101's own projects: Modding, HostContracts, and ModApi, whose project takes the place of the
+    SDK's ModApi package. ModApi is also reached through the runtime's LibRecomp, which passes the runtime reference
+    properties on to it. References made here get the same properties, so each of those projects builds in one
+    configuration; otherwise MSBuild compiles ModApi twice into one obj folder at once (CS2012).
+  -->
+  <Target Name="EesdkAlignPlatformReferences" AfterTargets="Admg101AlignRuntimeReferences" Condition="'$(EesdkNeedsPlatform)' == 'true'">
+    <PropertyGroup>
+      <_EesdkPlatformSource>$([System.IO.Path]::GetFullPath('$(AdmgPlatformRoot)src/').ToUpperInvariant())</_EesdkPlatformSource>
+    </PropertyGroup>
+    <ItemGroup>
+      <ProjectReference Condition="$([System.String]::new('%(FullPath)').ToUpperInvariant().StartsWith('$(_EesdkPlatformSource)'))">
+        <AdditionalProperties>%(ProjectReference.AdditionalProperties);$(Admg101RuntimeReferenceProperties)</AdditionalProperties>
+      </ProjectReference>
+    </ItemGroup>
+  </Target>
+
+  <Target Name="EesdkCheckPlatform" BeforeTargets="ResolveProjectReferences" Condition="'$(EesdkNeedsPlatform)' == 'true'">
+    <Error Condition="!Exists('$(AdmgPlatformRoot)ADMG101.slnx')"
+           Text="$(MSBuildProjectName) runs on the ADMG-101 platform, which is not at '$(AdmgPlatformRoot)'. Check out ADMG-101 at the commit in admg-101.ref and set AdmgPlatformRoot to it (README.md, Building)." />
+    <!-- The tests build the platform's own ModApi (the runtime's LibRecomp references it), which takes the place of the
+         ModApi package the SDK was compiled against: a checkout that declares another version would test the SDK on a
+         contract it wasn't built for -->
+    <XmlPeek XmlInputPath="$(AdmgPlatformRoot)src/ADMG101.ModApi/ADMG101.ModApi.csproj" Query="/Project/PropertyGroup/Version/text()">
+      <Output TaskParameter="Result" PropertyName="_PlatformModApiVersion" />
+    </XmlPeek>
+    <Error Condition="'$(_PlatformModApiVersion)' != '$(AdmgModApiVersion)'"
+           Text="The platform at '$(AdmgPlatformRoot)' declares ADMG101.ModApi $(_PlatformModApiVersion), but this repository builds against $(AdmgModApiVersion) (Directory.Build.props). Check out the commit in admg-101.ref, or move the pin and the version together." />
+  </Target>
+</Project>

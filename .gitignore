@@ -1,0 +1,8 @@
+bin/
+obj/
+.vs/
+*.user
+artifacts/
+logs/
+# The ADMG-101 checkout CI makes here (AdmgPlatformRoot's default)
+admg-101/

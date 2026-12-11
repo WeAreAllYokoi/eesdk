@@ -1,0 +1,13 @@
+{
+  "id": "emerald-expansion-sdk",
+  "game_id": "emerald-expansion",
+  "display_name": "Emerald Expansion Mod Support",
+  "version": "0.2.9",
+  "authors": [
+    "ADMG-101"
+  ],
+  "minimum_recomp_version": "0.1.0",
+  "short_description": "Needed by many Emerald Expansion mods. It turns on by itself when a mod needs it.",
+  "description": "Part of the game. Mods made for Emerald Expansion use it to add new Pokémon, moves, maps and music, so leave it on while you use them.",
+  "enabled_by_default": true
+}

@@ -1,0 +1,54 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    An Emerald Expansion mod built from the EmeraldExpansion.Sdk package: no ADMG-101 repository, no game assembly, no ROM.
+
+    Build:    dotnet build -c Release
+    Package:  bin/Release/net10.0/package/<ModId>-<Version>.zip, which holds exactly mod.json and <ModId>.dll.
+    Install:  copy the zip into the game's user data "mods" folder (the launcher's mod manager does the same).
+
+    To start your own mod: copy this folder, set ModId (it must equal "id" in mod.json), Version (and "version" in mod.json),
+    and RootNamespace, then rename MyMod.csproj and MyMod.cs as you like.
+  -->
+  <PropertyGroup>
+    <ModId>my-mod</ModId>
+    <Version>1.0.0</Version>
+    <RootNamespace>MyMod</RootNamespace>
+
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>$(ModId)</AssemblyName>
+    <EnableDynamicLoading>true</EnableDynamicLoading>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <!-- The manifest is beside the project, or in mod/ in a repository made from ADMG Exchange's mod template -->
+    <ModManifest>mod.json</ModManifest>
+    <ModManifest Condition="!Exists('mod.json')">../mod/mod.json</ModManifest>
+  </PropertyGroup>
+
+  <!-- For compiling only: the game provides the SDK and what it brings (ADMG101.ModApi, ADMG101.Gen3), and refuses a mod
+       that bundles them. -->
+  <ItemGroup>
+    <PackageReference Include="EmeraldExpansion.Sdk" Version="0.2.0" PrivateAssets="all" ExcludeAssets="runtime" />
+    <None Include="$(ModManifest)" Link="mod.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <!-- A mod never references the prepared game assembly: its constants would carry one build's addresses into your mod. -->
+  <Target Name="RejectGameAssemblyReference" BeforeTargets="CoreCompile">
+    <Error Condition="'@(ReferencePath->AnyHaveMetadataValue('Filename', 'EmeraldExpansion.GameFunctions'))' == 'true'" Text="$(AssemblyName) must not reference EmeraldExpansion.GameFunctions; resolve symbols and functions through the SDK at run time." />
+  </Target>
+
+  <!-- The installable package: exactly mod.json and <ModId>.dll at the zip root. -->
+  <Target Name="PackageMod" AfterTargets="Build">
+    <PropertyGroup>
+      <ModStaging>$(OutDir)package\$(ModId)\</ModStaging>
+      <ModZip>$(OutDir)package\$(ModId)-$(Version).zip</ModZip>
+    </PropertyGroup>
+    <RemoveDir Directories="$(ModStaging)" />
+    <Copy SourceFiles="$(OutDir)$(AssemblyName).dll;$(ModManifest)" DestinationFolder="$(ModStaging)" />
+    <Delete Files="$(ModZip)" />
+    <ZipDirectory SourceDirectory="$(ModStaging)" DestinationFile="$(ModZip)" Overwrite="true" />
+    <Message Importance="high" Text="$(ModId) package: $([System.IO.Path]::GetFullPath('$(ModZip)'))" />
+  </Target>
+
+</Project>

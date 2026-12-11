@@ -1,0 +1,16 @@
+{
+  "id": "registry-check",
+  "game_id": "emerald-expansion",
+  "display_name": "Registry Check",
+  "version": "1.0.0",
+  "authors": [
+    "ADMG-101"
+  ],
+  "minimum_recomp_version": "0.1.0",
+  "short_description": "Verification: adds a species, move, item, type, trainer and National Pokédex number through the content registry.",
+  "description": "Development verification of the content registry of a registry-capable Emerald Expansion build. It adds the type AETHER (super effective against Normal), the move SPARK BURST of that type, the item GLIMMER SHARD, a National Pokédex number, the species GLIMMERFOX (Eevee's data, Normal/Aether, learning Spark Burst and Tackle at level 1) and a trainer FOX, and logs the ID each was given. The registry verification scenarios give GLIMMERFOX in game, save and continue.",
+  "dependencies": [
+    "emerald-expansion-sdk:^0.2.0"
+  ],
+  "enabled_by_default": true
+}

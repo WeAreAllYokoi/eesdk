@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- The battle journal example mod. References, checks and packaging come from ../Directory.Build.props. -->
+  <PropertyGroup>
+    <AssemblyName>battle-journal</AssemblyName>
+    <RootNamespace>EmeraldExpansion.SdkExamples.BattleJournal</RootNamespace>
+    <Version>1.0.0</Version>
+  </PropertyGroup>
+
+</Project>

@@ -1,0 +1,26 @@
+eesdk
+Copyright (C) 2026 WeAreAllYokoi
+
+Each part of this repository is licensed as listed below.
+
+MIT License (LICENSES/MIT.txt), SPDX MIT
+
+  Everything not listed under another heading, including src/EmeraldExpansion.Sdk/ (the Emerald Expansion SDK, a game
+  SDK plugin for ADMG-101), docs/, tools/ and the build files at the repository root.
+
+GNU General Public License v3.0 only (LICENSES/GPL-3.0.txt), SPDX GPL-3.0-only
+
+  tests/                                    the SDK's tests, which run on ADMG-101's GPL-3.0 runtime
+
+BSD Zero Clause License (LICENSES/0BSD.txt), SPDX 0BSD
+
+  templates/emerald-expansion-mod/          the template mod authors copy into their own repositories, and the example
+  mods/emerald-expansion/sdk-examples/      mods; copies need no notice and carry no conditions
+
+CC0 1.0 Universal (LICENSES/CC0-1.0.txt), SPDX CC0-1.0
+
+  data/state-layouts/                       the state layouts of the builds the SDK describes, copied from ADMG-101's
+                                            target-profiles/state-layouts/: facts about a third-party game, recorded
+                                            for interoperability. Whatever rights there are in them are dedicated to
+                                            the public domain under CC0 1.0. No rights are claimed in the game, and
+                                            CC0 does not affect rights anyone else may have (its section 4(c)).

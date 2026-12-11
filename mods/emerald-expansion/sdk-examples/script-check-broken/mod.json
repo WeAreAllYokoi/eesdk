@@ -1,0 +1,16 @@
+{
+  "id": "script-check-broken",
+  "game_id": "emerald-expansion",
+  "display_name": "Script Check Broken",
+  "version": "1.0.0",
+  "authors": [
+    "ADMG-101"
+  ],
+  "minimum_recomp_version": "0.1.0",
+  "short_description": "Verification: a script function that fails after changing a var.",
+  "description": "Development verification of script function faults: on first entering Route 101, script-check-broken:boom calls a script function that sets VAR_TEMP_4 through the game and throws. The game must stop naming this mod and the script.",
+  "dependencies": [
+    "emerald-expansion-sdk:^0.2.0"
+  ],
+  "enabled_by_default": true
+}

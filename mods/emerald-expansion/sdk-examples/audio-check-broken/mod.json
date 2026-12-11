@@ -1,0 +1,16 @@
+{
+  "id": "audio-check-broken",
+  "game_id": "emerald-expansion",
+  "display_name": "Audio Check Broken",
+  "version": "1.0.0",
+  "authors": [
+    "ADMG-101"
+  ],
+  "minimum_recomp_version": "0.1.0",
+  "short_description": "Verification: replaces the Oldale Town theme with a source that throws after a second.",
+  "description": "Development fault injection for native audio. It replaces game:music/oldale with a source that plays a 2000 Hz tone and throws after one second. The source must be retired with the fault recorded, and the game's own Oldale Town music must be heard again from where the game is, not left silent.",
+  "dependencies": [
+    "emerald-expansion-sdk:^0.2.0"
+  ],
+  "enabled_by_default": true
+}

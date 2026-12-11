@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Native audio fault injection: a source that throws, retired with the game's music restored. References, checks and packaging come from ../Directory.Build.props. -->
+  <PropertyGroup>
+    <AssemblyName>audio-check-broken</AssemblyName>
+    <RootNamespace>EmeraldExpansion.SdkExamples.AudioCheckBroken</RootNamespace>
+    <Version>1.0.0</Version>
+  </PropertyGroup>
+
+</Project>

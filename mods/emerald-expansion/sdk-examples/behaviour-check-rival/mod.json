@@ -1,0 +1,19 @@
+{
+  "id": "behaviour-check-rival",
+  "game_id": "emerald-expansion",
+  "display_name": "Behaviour Check Rival",
+  "version": "1.0.0",
+  "authors": [
+    "ADMG-101"
+  ],
+  "minimum_recomp_version": "0.1.0",
+  "short_description": "Verification: competes with behaviour-check for OVERCLOCK's damage and HOWL's AI score, loading below it.",
+  "description": "Development verification of claim composition: it claims a damage modifier for behaviour-check's OVERCLOCK and an AI scorer for HOWL, and asks to load below behaviour-check, so behaviour-check's modifier wins and this one must never apply; both mods' AI scorers put HOWL ahead.",
+  "dependencies": [
+    "emerald-expansion-sdk:^0.2.0"
+  ],
+  "load_below": [
+    "behaviour-check"
+  ],
+  "enabled_by_default": true
+}

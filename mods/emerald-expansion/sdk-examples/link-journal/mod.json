@@ -1,0 +1,22 @@
+{
+  "id": "link-journal",
+  "game_id": "emerald-expansion",
+  "display_name": "Link Journal",
+  "version": "1.0.0",
+  "authors": [
+    "ADMG-101"
+  ],
+  "minimum_recomp_version": "0.1.0",
+  "short_description": "Logs your link play: the session's state, completed link trades and battles, and link errors.",
+  "description": "An example of the Emerald Expansion mod SDK's link API. It logs every change of the host's link session (connecting, linked, lost, ended), each link trade the game completes (which Pokémon left and which arrived), each Cable Club or Direct Corner battle's outcome, and the game's link errors. It changes nothing in the game. Its lines are in the host log.",
+  "dependencies": [
+    "emerald-expansion-sdk:^0.2.0"
+  ],
+  "requires": {
+    "capabilities": [
+      "sdk.link",
+      "sdk.party"
+    ]
+  },
+  "enabled_by_default": true
+}

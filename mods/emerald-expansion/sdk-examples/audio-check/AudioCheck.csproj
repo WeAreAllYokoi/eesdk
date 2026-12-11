@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- The native audio verification mod. References, checks and packaging come from ../Directory.Build.props. -->
+  <PropertyGroup>
+    <AssemblyName>audio-check</AssemblyName>
+    <RootNamespace>EmeraldExpansion.SdkExamples.AudioCheck</RootNamespace>
+    <Version>1.0.0</Version>
+  </PropertyGroup>
+
+  <!-- Original sounds from tools/sdk/audio-check-sounds/make_sounds.py, shipped in the package -->
+  <ItemGroup>
+    <ModAsset Include="assets/*.ogg;assets/*.wav" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,42 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Tests of the SDK on the runtime built to run several games in one process (AGBModernRunsSeveral). The SDK and
+       everything it references are built with that property into their own obj\several and bin\several folders, so
+       the default build's compiled outputs are untouched. -->
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+    <EesdkNeedsPlatform>true</EesdkNeedsPlatform>
+    <SeveralGamesBuild>AGBModernRunsSeveral=true;IntermediateOutputPath=obj\several\$(Configuration)\;OutputPath=bin\several\$(Configuration)\</SeveralGamesBuild>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.4" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../../src/EmeraldExpansion.Sdk/EmeraldExpansion.Sdk.csproj" AdditionalProperties="$(SeveralGamesBuild)" />
+    <ProjectReference Include="$(AdmgRuntimeRoot)src/LibRecomp/LibRecomp.csproj" AdditionalProperties="$(SeveralGamesBuild)" />
+    <ProjectReference Include="$(AdmgRuntimeRoot)src/AGBModern/AGBModern.csproj" AdditionalProperties="$(SeveralGamesBuild)" />
+  </ItemGroup>
+
+  <!-- Directory.Build.targets sets the properties of every reference into the runtime, transitive ones included; add the
+       several-games build to them, so no reference reaches the default runtime build. -->
+  <Target Name="UseSeveralGamesRuntime" AfterTargets="Admg101AlignRuntimeReferences">
+    <ItemGroup>
+      <ProjectReference>
+        <AdditionalProperties>%(ProjectReference.AdditionalProperties);$(SeveralGamesBuild)</AdditionalProperties>
+      </ProjectReference>
+    </ItemGroup>
+  </Target>
+
+</Project>

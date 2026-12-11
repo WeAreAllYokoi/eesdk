@@ -1,0 +1,16 @@
+{
+  "id": "behaviour-check-unsafe",
+  "game_id": "emerald-expansion",
+  "display_name": "Behaviour Check Unsafe",
+  "version": "1.0.0",
+  "authors": [
+    "ADMG-101"
+  ],
+  "minimum_recomp_version": "0.1.0",
+  "short_description": "Verification: an ability behaviour that changes game state the game's own way and then throws, which cannot be undone.",
+  "description": "Development fault injection for behaviour providers. It gives Mudkip an added ability whose switch-in behaviour writes the battler's HP through the game's memory path (a game-visible write that costs cycles) and then throws. That cannot be undone exactly, so the game must stop, naming this mod, instead of continuing from a half-applied effect. Never install it to play.",
+  "dependencies": [
+    "emerald-expansion-sdk:^0.2.0"
+  ],
+  "enabled_by_default": true
+}

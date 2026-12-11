@@ -1,0 +1,21 @@
+{
+  "id": "link-cancel-check",
+  "game_id": "emerald-expansion",
+  "display_name": "Link Cancel Check",
+  "version": "1.0.0",
+  "authors": [
+    "ADMG-101"
+  ],
+  "minimum_recomp_version": "0.1.0",
+  "short_description": "Verification: the leader ends the link session on entering a Trade Center.",
+  "description": "Development verification of game.Link.RequestEnd. When the player of seat 0 enters MAP_TRADE_CENTER while a link session is active, it asks the host to end the session once, and logs the answer. The host unplugs the link port at the end of that frame, and both games show their own link error. Other seats only log that they left it alone.",
+  "dependencies": [
+    "emerald-expansion-sdk:^0.2.0"
+  ],
+  "requires": {
+    "capabilities": [
+      "sdk.events.map"
+    ]
+  },
+  "enabled_by_default": true
+}

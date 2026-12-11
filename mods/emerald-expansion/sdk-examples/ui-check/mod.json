@@ -1,0 +1,14 @@
+{
+  "id": "ui-check",
+  "game_id": "emerald-expansion",
+  "display_name": "UI Check",
+  "version": "1.0.0",
+  "authors": [
+    "ADMG-101"
+  ],
+  "minimum_recomp_version": "0.1.0",
+  "short_description": "Verification: native UI layers in both spaces, a global focus hotkey and a focused action.",
+  "description": "Development verification of input actions and native UI layers. A window-space panel (built-in and TrueType text), a translucent window-space corner that overlaps the panel and the window edge, and a game-screen marker. F6 is a global action that toggles the panel's focus; X selects in the panel while it has focus (X is also the game's A, so it is taken from the game only then). Runtime-only: no game SDK, no game state changed.",
+  "dependencies": [],
+  "enabled_by_default": true
+}

@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- The second graphics verification mod: it competes with asset-check for the same keys. -->
+  <PropertyGroup>
+    <AssemblyName>asset-check-rival</AssemblyName>
+    <RootNamespace>EmeraldExpansion.SdkExamples.AssetCheckRival</RootNamespace>
+    <Version>1.0.0</Version>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ModAsset Include="assets/*.png" />
+  </ItemGroup>
+
+</Project>

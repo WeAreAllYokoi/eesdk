@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- The Follower Pokémon example. References, checks and packaging come from ../Directory.Build.props. -->
+  <PropertyGroup>
+    <AssemblyName>follower-pokemon-sdk</AssemblyName>
+    <RootNamespace>FollowerPokemonSdk</RootNamespace>
+    <Version>1.0.0</Version>
+  </PropertyGroup>
+
+</Project>

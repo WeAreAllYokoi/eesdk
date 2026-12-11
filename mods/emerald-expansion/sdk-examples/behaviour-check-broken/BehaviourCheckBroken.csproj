@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Behaviour provider fault injection: undone and retired. References, checks and packaging come from ../Directory.Build.props. -->
+  <PropertyGroup>
+    <AssemblyName>behaviour-check-broken</AssemblyName>
+    <RootNamespace>EmeraldExpansion.SdkExamples.BehaviourCheckBroken</RootNamespace>
+    <Version>1.0.0</Version>
+  </PropertyGroup>
+
+</Project>

@@ -1,0 +1,62 @@
+<Project>
+  <!-- A Directory.Build.props stops MSBuild looking further up, so bring in the repository's (where the platform is),
+       unless it is already in. -->
+  <Import Project="$([MSBuild]::GetPathOfFileAbove('Directory.Build.props', '$(MSBuildThisFileDirectory)../'))" Condition="'$(AdmgRepositoryPropsImported)' != 'true'" />
+
+  <!--
+    Shared build of the Emerald Expansion SDK example mods. Each mod builds <id>.dll plus mod.json, packaged as
+    bin/<Configuration>/net10.0/package/<id>-<version>.zip.
+
+    The mods are compiled against EmeraldExpansion.Sdk, ADMG101.ModApi and ADMG101.Gen3 only, and none of them is copied
+    into the package: the host provides ModApi and Gen3 and carries the SDK as a game SDK plugin, whose mod every mod
+    here depends on. No mod here may reference the prepared EmeraldExpansion.GameFunctions.dll: its RecompiledFuncs.Data
+    constants would be compiled into the mod, and the mod would then carry one build's addresses. Every symbol, function
+    and offset is resolved by the SDK in the game the host loaded.
+  -->
+  <PropertyGroup>
+    <AdmgRepositoryRoot>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)../../../'))</AdmgRepositoryRoot>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <EnableDynamicLoading>true</EnableDynamicLoading>
+    <ShouldUnsetParentConfigurationAndPlatform>false</ShouldUnsetParentConfigurationAndPlatform>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="ADMG101.ModApi" Version="$(AdmgModApiVersion)" PrivateAssets="all" ExcludeAssets="runtime" />
+    <PackageReference Include="ADMG101.Gen3" Version="$(AdmgGen3Version)" PrivateAssets="all" ExcludeAssets="runtime" />
+    <ProjectReference Include="$(AdmgRepositoryRoot)src/EmeraldExpansion.Sdk/EmeraldExpansion.Sdk.csproj" Private="false" />
+    <None Include="mod.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <!-- ModApi's namespaces, the contract every mod here builds on -->
+  <ItemGroup>
+    <Using Include="ADMG101.ModApi" />
+    <Using Include="ADMG101.ModApi.Guest" />
+  </ItemGroup>
+
+  <!-- A reference to the game assembly, direct or through another project, fails the build. -->
+  <Target Name="RejectGameAssemblyReference" BeforeTargets="CoreCompile">
+    <Error Condition="'@(ReferencePath->AnyHaveMetadataValue('Filename', 'EmeraldExpansion.GameFunctions'))' == 'true'" Text="$(AssemblyName) must not reference EmeraldExpansion.GameFunctions; resolve symbols and functions through the SDK at run time." />
+  </Target>
+
+  <!-- The installable package: mod.json and <id>.dll at the zip root, plus any files a mod lists as ModAsset (graphics it
+       registers as resources), kept under the same relative folders so mod.ReadFile("assets/x.png") finds them. -->
+  <Target Name="PackageMod" AfterTargets="Build">
+    <PropertyGroup>
+      <ModStaging>$(OutputPath)package\$(AssemblyName)\</ModStaging>
+      <ModZip>$(OutputPath)package\$(AssemblyName)-$(Version).zip</ModZip>
+    </PropertyGroup>
+    <RemoveDir Directories="$(ModStaging)" />
+    <Copy SourceFiles="$(OutputPath)$(AssemblyName).dll;mod.json" DestinationFolder="$(ModStaging)" />
+    <Copy SourceFiles="@(ModAsset)" DestinationFiles="@(ModAsset->'$(ModStaging)%(Identity)')" />
+    <!-- Files a mod's build makes (compiled shaders), each with the PackagePath it is read from -->
+    <Copy SourceFiles="@(ModGeneratedAsset)" DestinationFiles="@(ModGeneratedAsset->'$(ModStaging)%(PackagePath)')" />
+    <Delete Files="$(ModZip)" />
+    <ZipDirectory SourceDirectory="$(ModStaging)" DestinationFile="$(ModZip)" Overwrite="true" />
+    <Message Importance="high" Text="$(AssemblyName) package: $([System.IO.Path]::GetFullPath('$(ModZip)'))" />
+  </Target>
+
+</Project>

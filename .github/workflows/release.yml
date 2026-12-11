@@ -1,0 +1,80 @@
+# Publishes the SDK to the ADMG-101 organization's GitHub Packages feed when a version tag (v<version>) is pushed:
+# EmeraldExpansion.Sdk, the reference package mods compile against, and EmeraldExpansion.Sdk.Plugin, the plugin package
+# hosts carry. The tag's version must equal the SDK project's <Version>, the plugin project's <Version> and mod.json's
+# "version", so both packages and the plugin the host loads always carry the same number. The feed refuses to overwrite
+# a version it already has, so each release needs a new one.
+#
+# The packages stay private until release. The tagged commit must be on main, and CI should have passed on it: this
+# workflow doesn't build or test it again.
+name: release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions: {}
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: windows-2025
+    permissions:
+      contents: read
+      packages: write
+    env:
+      DOTNET_NOLOGO: "true"
+    steps:
+      # The whole history, to check that the tagged commit is on main
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Check the tagged commit is on main
+        shell: pwsh
+        run: |
+          git merge-base --is-ancestor HEAD origin/main
+          if ($LASTEXITCODE -ne 0) { throw "The tagged commit isn't on main: tag a commit on main that CI has passed." }
+
+      - uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68 # v6.0.0
+        with:
+          dotnet-version: "10.0.x"
+
+      - name: Check the versions
+        shell: pwsh
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          $version = $env:TAG -replace '^v', ''
+          $sdk = dotnet msbuild src/EmeraldExpansion.Sdk/EmeraldExpansion.Sdk.csproj -getProperty:Version
+          $plugin = dotnet msbuild src/EmeraldExpansion.Sdk.Plugin/EmeraldExpansion.Sdk.Plugin.csproj -getProperty:Version
+          $manifest = (Get-Content src/EmeraldExpansion.Sdk/mod.json -Raw | ConvertFrom-Json).version
+          if ($sdk -ne $version -or $plugin -ne $version -or $manifest -ne $version) {
+            throw "$env:TAG is version $version, but the SDK project says $sdk, the plugin project $plugin and mod.json $manifest"
+          }
+
+      - name: Pack
+        shell: pwsh
+        env:
+          ADMG_PACKAGES_USER: ${{ github.actor }}
+          ADMG_PACKAGES_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPOSITORY_URL: https://github.com/${{ github.repository }}
+        run: |
+          foreach ($project in 'src/EmeraldExpansion.Sdk/EmeraldExpansion.Sdk.csproj', 'src/EmeraldExpansion.Sdk.Plugin/EmeraldExpansion.Sdk.Plugin.csproj') {
+            dotnet pack $project -c Release -o "$env:RUNNER_TEMP/packages" --nologo -p:ContinuousIntegrationBuild=true "-p:RepositoryUrl=$env:REPOSITORY_URL"
+            if ($LASTEXITCODE -ne 0) { throw "dotnet pack failed for $project" }
+          }
+
+      - name: Publish
+        shell: pwsh
+        env:
+          FEED: https://nuget.pkg.github.com/${{ github.repository_owner }}/index.json
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          foreach ($package in Get-ChildItem "$env:RUNNER_TEMP/packages" -Filter '*.nupkg') {
+            dotnet nuget push $package.FullName --source $env:FEED --api-key $env:TOKEN
+            if ($LASTEXITCODE -ne 0) { throw "dotnet nuget push failed for $($package.Name)" }
+          }

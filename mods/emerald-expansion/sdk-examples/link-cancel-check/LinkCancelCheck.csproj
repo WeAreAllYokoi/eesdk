@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Verification mod for ending a link session (game.Link.RequestEnd). References, checks and packaging come from ../Directory.Build.props. -->
+  <PropertyGroup>
+    <AssemblyName>link-cancel-check</AssemblyName>
+    <RootNamespace>EmeraldExpansion.SdkExamples.LinkCancelCheck</RootNamespace>
+    <Version>1.0.0</Version>
+  </PropertyGroup>
+
+</Project>

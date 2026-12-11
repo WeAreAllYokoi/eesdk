@@ -1,0 +1,16 @@
+{
+  "id": "move-effect-check",
+  "game_id": "emerald-expansion",
+  "display_name": "Move Effect Check",
+  "version": "1.0.0",
+  "authors": [
+    "ADMG-101"
+  ],
+  "minimum_recomp_version": "0.1.0",
+  "short_description": "Verification: a new move effect with its own battle script and C# function, used by a new move.",
+  "description": "Development verification of move effects. It adds the move effect move-effect-check:spark-burst, the game's plain hit with a C# function after it that raises the attacker's Speed one stage, and the move SPARK BURST (SCRATCH's numbers) that uses it. Every call is logged for the MoveEffectCheck scenario.",
+  "dependencies": [
+    "emerald-expansion-sdk:^0.2.0"
+  ],
+  "enabled_by_default": true
+}

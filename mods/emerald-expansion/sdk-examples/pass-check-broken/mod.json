@@ -1,0 +1,17 @@
+{
+  "id": "pass-check-broken",
+  "game_id": "emerald-expansion",
+  "display_name": "Pass Check Broken",
+  "version": "1.0.0",
+  "authors": [
+    "ADMG-101"
+  ],
+  "minimum_recomp_version": "0.1.0",
+  "short_description": "Verification: render passes that fail, to be retired while the game goes on.",
+  "description": "Development fault injection for render passes. It provides a PostProcess pass whose shader is not SPIR-V (refused before the GPU sees it) and one whose Prepare throws from picture 300 on, and asks to load above pass-check so both run before pass-check's. The renderer retires both, records the faults and keeps drawing.",
+  "dependencies": [],
+  "load_above": [
+    "pass-check"
+  ],
+  "enabled_by_default": true
+}

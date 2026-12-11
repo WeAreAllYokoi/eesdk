@@ -1,0 +1,16 @@
+{
+  "id": "behaviour-check",
+  "game_id": "emerald-expansion",
+  "display_name": "Behaviour Check",
+  "version": "1.0.0",
+  "authors": [
+    "ADMG-101"
+  ],
+  "minimum_recomp_version": "0.1.0",
+  "short_description": "Verification: an added ability and held item with behaviour, a mod evolution method, a damage modifier and an AI scorer.",
+  "description": "Development verification of behaviour providers on a registry-capable Emerald Expansion build. It adds the ability OVERCLOCK (switching in raises its Speed one stage; its attacks do 1.5 times the damage) and the held item SPARK CHARM (switching in raises its holder's Attack one stage), gives Torchic OVERCLOCK in every ability slot and an evolution into Combusken by a method of its own (leveling up while holding SPARK CHARM), and makes the AI score HOWL far above other moves. Every change is logged for the BehaviourCheck scenario.",
+  "dependencies": [
+    "emerald-expansion-sdk:^0.2.0"
+  ],
+  "enabled_by_default": true
+}

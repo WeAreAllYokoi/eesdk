@@ -1,0 +1,78 @@
+{
+  "id": "follower-pokemon-sdk",
+  "game_id": "emerald-expansion",
+  "display_name": "Follower Pokémon",
+  "version": "1.0.0",
+  "authors": [
+    "ADMG-101"
+  ],
+  "minimum_recomp_version": "0.1.0",
+  "short_description": "Your lead Pokémon follows you in the overworld.",
+  "description": "Turns on Emerald Expansion's own follower Pokémon. Your lead Pokémon walks with you, and you can talk to it. If you remove the mod, the follower disappears the next time a map loads. Your saves work with or without it.",
+  "dependencies": [
+    "emerald-expansion-sdk:^0.2.0"
+  ],
+  "requires": {
+    "functions": [
+      "UpdateFollowingPokemon()->void",
+      "GetFollowerObject()->ptr",
+      "GetFollowerInfo(ptr,ptr,ptr)->u8",
+      "SpeciesToGraphicsInfo(u32,u32,u32)->ptr",
+      "FlagGet(u32)->u8",
+      "PlayerHasFollowerNPC()->u32",
+      "RemoveFollowingPokemon()->void",
+      "GetGraphicsIdForMon(u32,u32,u32)->u16",
+      "SpawnSpecialObjectEventParameterized(u16,u8,u8,s16,s16,u8)->u8",
+      "MoveObjectEventToMapCoords(ptr,s16,s16)->void",
+      "FollowerSetGraphics(ptr,u32,u32,u32)->void",
+      "ADMG_GetConfig(u32)->u32",
+      "ADMG_GetConfigDefault(u32)->u32",
+      "ADMG_GetConfigMaximum(u32)->u32",
+      "ADMG_IsConfigKnown(u32)->u32",
+      "ADMG_GetFeatureBinding(u32)->u32",
+      "ADMG_GetFeatureBindingDefault(u32)->u32",
+      "ADMG_GetFeatureBindingSlot(u32)->u32",
+      "ADMG_GetFeatureBindingKind(u32)->u32"
+    ],
+    "symbols": [
+      "gObjectEvents",
+      "gSprites"
+    ],
+    "fields": [
+      "ObjectEvent.invisible:u8",
+      "ObjectEvent.active:u8",
+      "ObjectEvent.currentElevation:u8",
+      "ObjectEvent.graphicsId:u16",
+      "ObjectEvent.spriteId:u8",
+      "ObjectEvent.currentCoords:struct:Coords16",
+      "Coords16.x:s16",
+      "Coords16.y:s16",
+      "SaveBlock1.pos:struct:Coords16",
+      "PlayerAvatar.objectEventId:u8",
+      "MapHeader.mapType:u8",
+      "ObjectEventGraphicsInfo.oam:ptr",
+      "OamData.size:u8",
+      "Sprite.data:s16[]"
+    ],
+    "constants": [
+      "OBJECT_EVENTS_COUNT",
+      "OBJ_EVENT_ID_FOLLOWER",
+      "MOVEMENT_TYPE_FOLLOW_PLAYER",
+      "FLAG_TEMP_HIDE_FOLLOWER",
+      "MAP_TYPE_INDOOR",
+      "ST_OAM_SIZE_2",
+      "MAP_OFFSET",
+      "OBJ_EVENT_MON_SHINY",
+      "OBJ_EVENT_MON_FEMALE",
+      "OBJ_EVENT_MON_SPECIES_MASK",
+      "CONFIG_OW_POKEMON_OBJECT_EVENTS",
+      "ADMG_BINDING_B_FLAG_FOLLOWERS_DISABLED",
+      "ADMG_BINDING_KIND_FLAG",
+      "ADMG_BINDING_KIND_VAR"
+    ],
+    "capabilities": [
+      "sdk.world"
+    ]
+  },
+  "enabled_by_default": true
+}

@@ -1,0 +1,220 @@
+{
+  "provenance": {
+    "source": "Recipe38 target compiler probe, before aggregate adapters; these record definitions are unchanged by the adapters",
+    "measuredSha256": "fdad66950d31ef658de8466f936774ae50357633531130a501a196109e18c2fc"
+  },
+  "structs": {
+    "FormChangeContext": {
+      "size": 64,
+      "align": 4,
+      "fields": [
+        {
+          "name": "method",
+          "type": "enum FormChanges",
+          "kind": "enum",
+          "offset": 0,
+          "size": 2,
+          "bitfield": {
+            "shift": 0,
+            "bits": 16
+          },
+          "bit": 0,
+          "enum": "FormChanges"
+        },
+        {
+          "name": "currentSpecies",
+          "type": "enum Species",
+          "kind": "enum",
+          "offset": 4,
+          "size": 4,
+          "enum": "Species",
+          "content": "species"
+        },
+        {
+          "name": "partyItemUsed",
+          "type": "enum Item",
+          "kind": "enum",
+          "offset": 8,
+          "size": 4,
+          "enum": "Item",
+          "content": "items"
+        },
+        {
+          "name": "multichoiceSelection",
+          "type": "u16",
+          "kind": "uint",
+          "offset": 12,
+          "size": 2
+        },
+        {
+          "name": "heldItem",
+          "type": "enum Item",
+          "kind": "enum",
+          "offset": 16,
+          "size": 4,
+          "enum": "Item",
+          "content": "items"
+        },
+        {
+          "name": "ability",
+          "type": "enum Ability",
+          "kind": "enum",
+          "offset": 20,
+          "size": 4,
+          "enum": "Ability",
+          "content": "abilities"
+        },
+        {
+          "name": "learnedMove",
+          "type": "enum Move",
+          "kind": "enum",
+          "offset": 24,
+          "size": 4,
+          "enum": "Move",
+          "content": "moves"
+        },
+        {
+          "name": "status",
+          "type": "u32",
+          "kind": "uint",
+          "offset": 28,
+          "size": 4
+        },
+        {
+          "name": "moves",
+          "type": "enum Move[4]",
+          "kind": "array",
+          "offset": 32,
+          "size": 16,
+          "element": {
+            "kind": "enum",
+            "size": 4,
+            "enum": "Move",
+            "content": "moves"
+          },
+          "dims": [
+            4
+          ]
+        },
+        {
+          "name": "hp",
+          "type": "u16",
+          "kind": "uint",
+          "offset": 48,
+          "size": 2
+        },
+        {
+          "name": "maxHP",
+          "type": "u16",
+          "kind": "uint",
+          "offset": 50,
+          "size": 2
+        },
+        {
+          "name": "gmaxFactor",
+          "type": "u32",
+          "kind": "uint",
+          "offset": 52,
+          "size": 1,
+          "bitfield": {
+            "shift": 0,
+            "bits": 1
+          },
+          "bit": 416
+        },
+        {
+          "name": "teraType",
+          "type": "enum Type",
+          "kind": "enum",
+          "offset": 56,
+          "size": 4,
+          "enum": "Type",
+          "content": "types"
+        },
+        {
+          "name": "level",
+          "type": "u32",
+          "kind": "uint",
+          "offset": 60,
+          "size": 1,
+          "bitfield": {
+            "shift": 0,
+            "bits": 7
+          },
+          "bit": 480
+        },
+        {
+          "name": "padding",
+          "type": "u32",
+          "kind": "uint",
+          "offset": 60,
+          "size": 2,
+          "bitfield": {
+            "shift": 7,
+            "bits": 8
+          },
+          "bit": 487
+        }
+      ]
+    },
+    "MassOutbreak": {
+      "size": 28,
+      "align": 4,
+      "fields": [
+        {
+          "name": "species",
+          "type": "enum Species",
+          "kind": "enum",
+          "offset": 0,
+          "size": 4,
+          "enum": "Species",
+          "content": "species"
+        },
+        {
+          "name": "moves",
+          "type": "enum Move[4]",
+          "kind": "array",
+          "offset": 4,
+          "size": 16,
+          "element": {
+            "kind": "enum",
+            "size": 4,
+            "enum": "Move",
+            "content": "moves"
+          },
+          "dims": [
+            4
+          ]
+        },
+        {
+          "name": "level",
+          "type": "u8",
+          "kind": "uint",
+          "offset": 20,
+          "size": 1
+        },
+        {
+          "name": "probability",
+          "type": "u8",
+          "kind": "uint",
+          "offset": 21,
+          "size": 1
+        },
+        {
+          "name": "duration",
+          "type": "u8",
+          "kind": "uint",
+          "offset": 22,
+          "size": 1
+        },
+        {
+          "name": "location",
+          "type": "u16",
+          "kind": "uint",
+          "offset": 24,
+          "size": 2
+        }
+      ]
+    }
+  }
+}

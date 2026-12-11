@@ -1,0 +1,83 @@
+# Builds the SDK, the example mods and the plugin package, and runs the SDK's tests on the ADMG-101 platform at the commit
+# in admg-101.ref. ADMG-101 is private: the read-only deploy key in the ADMG101_DEPLOY_KEY secret checks it out. The
+# contract packages come from the ADMG-101 organization's package feed, which this repository's GITHUB_TOKEN can read.
+name: ci
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - README.md
+      - LICENSE
+      - LICENSES/**
+  pull_request:
+    paths-ignore:
+      - README.md
+      - LICENSE
+      - LICENSES/**
+
+permissions: {}
+
+# A new push to a pull request cancels that pull request's run in progress. Each run on main has its own group, so later
+# pushes never cancel it.
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: windows-2025
+    permissions:
+      contents: read
+      packages: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Read the pinned ADMG-101 commit
+        id: platform
+        shell: pwsh
+        run: "\"ref=$((Get-Content admg-101.ref -Raw).Trim())\" >> $env:GITHUB_OUTPUT"
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ADMG-101/admg-101
+          ref: ${{ steps.platform.outputs.ref }}
+          ssh-key: ${{ secrets.ADMG101_DEPLOY_KEY }}
+          path: admg-101
+          persist-credentials: false
+
+      - uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68 # v6.0.0
+        with:
+          dotnet-version: "10.0.x"
+
+      # The render-pass example mods and ADMG-101's renderer compile their shaders with slangc: Slang's release, pinned by version and SHA-256
+      - name: Install the Slang shader compiler
+        shell: pwsh
+        env:
+          SLANG_VERSION: "2026.18.3"
+          SLANG_SHA256: "1339D7B3050AE680C11152B8CCFF977173591CE8E9C1D2A5CFF2EB904D52E50D"
+        run: |
+          $zip = Join-Path $env:RUNNER_TEMP "slang.zip"
+          Invoke-WebRequest "https://github.com/shader-slang/slang/releases/download/v$env:SLANG_VERSION/slang-$env:SLANG_VERSION-windows-x86_64.zip" -OutFile $zip
+          if ((Get-FileHash $zip -Algorithm SHA256).Hash -ne $env:SLANG_SHA256) { throw "slang-$env:SLANG_VERSION is not the release this workflow pins (SHA-256 differs)." }
+          $slang = Join-Path $env:RUNNER_TEMP "slang"
+          Expand-Archive $zip $slang
+          Add-Content $env:GITHUB_PATH (Join-Path $slang "bin")
+
+      - name: Build
+        env:
+          ADMG_PACKAGES_USER: ${{ github.actor }}
+          ADMG_PACKAGES_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ADMGGodotExport: "false" # the real-game tests build ADMG-101's native host, not the game window it exports
+        run: dotnet build eesdk.slnx -c Release
+
+      - name: Check the SDK's data views
+        run: python tools/sdk-views/gen_views.py --check admg-101
+
+      - name: Check the SDK's reference pages
+        run: dotnet run --project tools/sdk-docs -c Release --no-build -- check
+
+      - name: Test
+        run: dotnet test eesdk.slnx -c Release --no-build

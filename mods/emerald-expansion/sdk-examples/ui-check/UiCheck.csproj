@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- The native UI verification mod. References, checks and packaging come from ../Directory.Build.props. -->
+  <PropertyGroup>
+    <AssemblyName>ui-check</AssemblyName>
+    <RootNamespace>EmeraldExpansion.SdkExamples.UiCheck</RootNamespace>
+    <Version>1.0.0</Version>
+  </PropertyGroup>
+
+  <!-- pixel-test.ttf: the runtime's original test font (GBAModernRuntime tests/LibRecomp.Tests/Assets/make_test_font.py) -->
+  <ItemGroup>
+    <ModAsset Include="assets/pixel-test.ttf" />
+  </ItemGroup>
+
+</Project>

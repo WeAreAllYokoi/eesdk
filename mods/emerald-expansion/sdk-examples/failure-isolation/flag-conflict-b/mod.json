@@ -1,0 +1,24 @@
+{
+  "id": "sdk-flag-conflict-b",
+  "game_id": "emerald-expansion",
+  "display_name": "SDK flag conflict test (B)",
+  "version": "1.0.0",
+  "authors": [
+    "ADMG-101"
+  ],
+  "minimum_recomp_version": "0.1.0",
+  "short_description": "Test mod: reserves FLAG_UNUSED_0x91E. Not for players.",
+  "description": "Used by the SDK verification together with sdk-flag-conflict-a, which reserves the same flag, to show that the second reservation fails that mod's load with the first mod named and that the game does not start.",
+  "dependencies": [
+    "emerald-expansion-sdk:^0.2.0"
+  ],
+  "requires": {
+    "constants": [
+      "FLAG_UNUSED_0x91E"
+    ],
+    "capabilities": [
+      "sdk.flags"
+    ]
+  },
+  "enabled_by_default": true
+}

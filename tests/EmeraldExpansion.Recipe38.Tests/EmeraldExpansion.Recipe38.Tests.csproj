@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+    <EesdkNeedsPlatform>true</EesdkNeedsPlatform>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="xunit.v3" Version="3.2.2" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.4" />
+    <ProjectReference Include="../../src/EmeraldExpansion.Sdk/EmeraldExpansion.Sdk.csproj" />
+    <ProjectReference Include="$(AdmgPlatformRoot)src/ADMG101.NativeHost/ADMG101.NativeHost.csproj" />
+    <!-- The SDK tests' host, which runs the SDK on the real platform behind ModApi -->
+    <Compile Include="../EmeraldExpansion.Sdk.Tests/SdkTestHost.cs" Link="SdkTestHost.cs" />
+    <None Include="../../src/EmeraldExpansion.Sdk/mod.json" Link="emerald-expansion-sdk.mod.json" CopyToOutputDirectory="PreserveNewest" />
+    <ProjectReference Include="$(AdmgRuntimeRoot)src/GBARenderer.Reference/GBARenderer.Reference.csproj" />
+    <Using Include="LibRecomp.Guest" />
+    <Using Include="LibRecomp.Mods.ModApiMod" Alias="ModApiMod" />
+    <Using Include="EmeraldExpansion.Sdk.Tests" />
+    <Using Include="Xunit" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- The ADMG-101 checkout the tests run on: build 46's profile names the prepared game -->
+    <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute">
+      <_Parameter1>AdmgPlatform</_Parameter1>
+      <_Parameter2>$(AdmgPlatformRoot)</_Parameter2>
+    </AssemblyAttribute>
+  </ItemGroup>
+</Project>

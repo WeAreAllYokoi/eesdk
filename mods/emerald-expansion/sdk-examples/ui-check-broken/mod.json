@@ -1,0 +1,17 @@
+{
+  "id": "ui-check-broken",
+  "game_id": "emerald-expansion",
+  "display_name": "UI Check Broken",
+  "version": "1.0.0",
+  "authors": [
+    "ADMG-101"
+  ],
+  "minimum_recomp_version": "0.1.0",
+  "short_description": "Verification: a UI layer that takes exclusive focus and then throws.",
+  "description": "Development fault injection for native UI layers. It takes exclusive input focus when it loads (the game would get no input) and its layer throws while drawing, after filling the whole window red. The layer must be retired with the fault recorded, none of its drawing shown, and its focus released, so the game gets its input back.",
+  "dependencies": [],
+  "load_above": [
+    "ui-check"
+  ],
+  "enabled_by_default": true
+}

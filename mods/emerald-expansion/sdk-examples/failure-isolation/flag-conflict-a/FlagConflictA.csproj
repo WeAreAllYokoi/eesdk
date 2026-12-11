@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- First copy of the flag-reservation conflict test mod (see ../FlagConflictMod.cs). Not for players. -->
+  <PropertyGroup>
+    <AssemblyName>sdk-flag-conflict-a</AssemblyName>
+    <RootNamespace>EmeraldExpansion.SdkExamples.FailureIsolation</RootNamespace>
+    <Version>1.0.0</Version>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="../FlagConflictMod.cs" Link="FlagConflictMod.cs" />
+  </ItemGroup>
+
+</Project>

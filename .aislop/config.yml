@@ -1,0 +1,27 @@
+# aislop (https://github.com/scanaislop/aislop) settings for this repository: the overrides from ADMG-101's
+# .aislop/config.yml that cover the files here, with ADMG-101's reasons.
+overrides:
+  # The SDK's hook context exposes the hooked function's return value as `Result` (`context.Result = ...`), and a few
+  # other SDK types have a `Result` property too; none is a Task. aislop 0.20.1 matches any `.Result` as Task.Result,
+  # so every hit in the SDK was a false positive. With the rule off here, a real `.Wait()` or
+  # `.GetAwaiter().GetResult()` added to the SDK later isn't reported either.
+  - files:
+      - "src/EmeraldExpansion.Sdk/**"
+    rules:
+      ai-slop/csharp-sync-over-async: "off"
+  # aislop 0.20.1 flags a one-line XML summary that starts with "The", "A", "An", "Get(s)" or "Set(s)" and holds only
+  # letters, digits and spaces, unless it has a word such as "when" or "must", without comparing it to the member it
+  # describes. Of the 354 it flagged, 299 were legitimate descriptions ("The largest single guest allocation this
+  # contract accepts."); the 55 that only restated a name were rewritten or removed. With the rule off, a new summary
+  # that only restates a name isn't reported either.
+  - files:
+      - "**/*.cs"
+    rules:
+      ai-slop/csharp-redundant-doc-comment: "off"
+  # BehaviourDispatch.cs is the SDK's behaviour router: it holds a handler for each game function the SDK routes to
+  # behaviour providers (abilities, held items, evolution, damage, type effectiveness, accuracy, AI scores). With the
+  # rule off here, a growing file isn't reported either.
+  - files:
+      - "src/EmeraldExpansion.Sdk/Behaviours/BehaviourDispatch.cs"
+    rules:
+      complexity/file-too-large: "off"

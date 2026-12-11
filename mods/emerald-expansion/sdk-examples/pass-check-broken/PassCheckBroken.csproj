@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Render pass fault injection: passes that must be retired while the game and the picture go on. -->
+  <PropertyGroup>
+    <AssemblyName>pass-check-broken</AssemblyName>
+    <RootNamespace>EmeraldExpansion.SdkExamples.PassCheckBroken</RootNamespace>
+    <Version>1.0.0</Version>
+  </PropertyGroup>
+
+  <!-- A real shader (pass-check's scanlines) for the pass whose Prepare throws -->
+  <Target Name="CompileModShaders" BeforeTargets="CoreCompile" Inputs="../pass-check/shaders/scanlines.slang" Outputs="$(IntermediateOutputPath)shaders/scanlines.spv">
+    <MakeDir Directories="$(IntermediateOutputPath)shaders" />
+    <Exec Command="slangc &quot;$(MSBuildProjectDirectory)/../pass-check/shaders/scanlines.slang&quot; -target spirv -entry main -stage compute -o &quot;$(IntermediateOutputPath)shaders/scanlines.spv&quot;" />
+  </Target>
+
+  <Target Name="ListModShaders" AfterTargets="CompileModShaders" BeforeTargets="PackageMod">
+    <ItemGroup>
+      <ModGeneratedAsset Include="$(IntermediateOutputPath)shaders/scanlines.spv" PackagePath="assets/scanlines.spv" />
+    </ItemGroup>
+  </Target>
+
+</Project>

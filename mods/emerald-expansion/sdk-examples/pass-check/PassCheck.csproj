@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- The render pass verification mod. References, checks and packaging come from ../Directory.Build.props. -->
+  <PropertyGroup>
+    <AssemblyName>pass-check</AssemblyName>
+    <RootNamespace>EmeraldExpansion.SdkExamples.PassCheck</RootNamespace>
+    <Version>1.0.0</Version>
+  </PropertyGroup>
+
+  <!-- The shaders, compiled to SPIR-V with slangc (on PATH) and shipped in the package -->
+  <ItemGroup>
+    <ModShader Include="shaders/*.slang" />
+  </ItemGroup>
+
+  <Target Name="CompileModShaders" BeforeTargets="CoreCompile" Inputs="@(ModShader)" Outputs="@(ModShader->'$(IntermediateOutputPath)shaders/%(Filename).spv')">
+    <MakeDir Directories="$(IntermediateOutputPath)shaders" />
+    <Exec Command="slangc &quot;%(ModShader.FullPath)&quot; -target spirv -entry main -stage compute -o &quot;$(IntermediateOutputPath)shaders/%(ModShader.Filename).spv&quot;" />
+  </Target>
+
+  <Target Name="ListModShaders" AfterTargets="CompileModShaders" BeforeTargets="PackageMod">
+    <ItemGroup>
+      <ModGeneratedAsset Include="@(ModShader->'$(IntermediateOutputPath)shaders/%(Filename).spv')" PackagePath="assets/%(Filename).spv" />
+    </ItemGroup>
+  </Target>
+
+</Project>

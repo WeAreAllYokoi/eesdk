@@ -1,0 +1,19 @@
+{
+  "id": "asset-check-rival",
+  "game_id": "emerald-expansion",
+  "display_name": "Asset Check Rival",
+  "version": "1.0.0",
+  "authors": [
+    "ADMG-101"
+  ],
+  "minimum_recomp_version": "0.1.0",
+  "short_description": "Verification: competes with asset-check for Torchic's and Mudkip's front pictures.",
+  "description": "Development verification of graphics replacement by load order: it replaces Torchic's and Mudkip's front pictures, which asset-check replaces too. It asks to load below asset-check, so asset-check's pictures win and the host reports both clashes.",
+  "dependencies": [
+    "emerald-expansion-sdk:^0.2.0"
+  ],
+  "load_below": [
+    "asset-check"
+  ],
+  "enabled_by_default": true
+}

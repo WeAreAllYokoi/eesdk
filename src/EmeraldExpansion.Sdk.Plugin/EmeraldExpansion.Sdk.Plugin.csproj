@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    The package hosts restore the Emerald Expansion SDK plugin from: it holds the SDK's plugin package,
+    plugin/emerald-expansion-sdk.zip, and nothing to compile against. A host finds the zip through the package's path
+    property (PackageReference with GeneratePathProperty). The release workflow publishes it beside
+    EmeraldExpansion.Sdk, with the same version.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Version>0.2.9</Version>
+    <PackageId>EmeraldExpansion.Sdk.Plugin</PackageId>
+    <Authors>WeAreAllYokoi</Authors>
+    <Description>The Emerald Expansion SDK as a game SDK plugin package, for ADMG-101 hosts that carry it.</Description>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <IncludeBuildOutput>false</IncludeBuildOutput>
+    <SuppressDependenciesWhenPacking>true</SuppressDependenciesWhenPacking>
+    <TargetsForTfmSpecificContentInPackage>$(TargetsForTfmSpecificContentInPackage);AddPluginPackage</TargetsForTfmSpecificContentInPackage>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../EmeraldExpansion.Sdk/EmeraldExpansion.Sdk.csproj" ReferenceOutputAssembly="false" />
+  </ItemGroup>
+  <Target Name="AddPluginPackage">
+    <MSBuild Projects="../EmeraldExpansion.Sdk/EmeraldExpansion.Sdk.csproj" Targets="GetPluginPackage">
+      <Output TaskParameter="TargetOutputs" ItemName="_SdkPluginPackage" />
+    </MSBuild>
+    <ItemGroup>
+      <TfmSpecificPackageFile Include="@(_SdkPluginPackage)" PackagePath="plugin/" />
+    </ItemGroup>
+  </Target>
+</Project>

@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- The graphics verification mod. References, checks and packaging come from ../Directory.Build.props. -->
+  <PropertyGroup>
+    <AssemblyName>asset-check</AssemblyName>
+    <RootNamespace>EmeraldExpansion.SdkExamples.AssetCheck</RootNamespace>
+    <Version>1.0.0</Version>
+  </PropertyGroup>
+
+  <!-- Original test art from tools/sdk/asset-check-art/make_art.py, shipped in the package -->
+  <ItemGroup>
+    <ModAsset Include="assets/*.png;assets/*.4bpp" />
+  </ItemGroup>
+
+</Project>

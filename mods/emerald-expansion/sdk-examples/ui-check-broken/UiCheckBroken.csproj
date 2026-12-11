@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- UI layer fault injection: a layer with exclusive focus that throws, retired with its focus released. -->
+  <PropertyGroup>
+    <AssemblyName>ui-check-broken</AssemblyName>
+    <RootNamespace>EmeraldExpansion.SdkExamples.UiCheckBroken</RootNamespace>
+    <Version>1.0.0</Version>
+  </PropertyGroup>
+
+</Project>

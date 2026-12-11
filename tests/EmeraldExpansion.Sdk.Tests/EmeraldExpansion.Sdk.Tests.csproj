@@ -1,0 +1,60 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+    <ShouldUnsetParentConfigurationAndPlatform>false</ShouldUnsetParentConfigurationAndPlatform>
+    <EesdkNeedsPlatform>true</EesdkNeedsPlatform>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="xunit.v3" Version="3.2.2" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.4" />
+    <!-- Synthetic game assemblies are compiled in the tests, the way the runtime's Recompilation.Tests compile generated code. -->
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp" Version="5.9.0" />
+    <ProjectReference Include="../../src/EmeraldExpansion.Sdk/EmeraldExpansion.Sdk.csproj" />
+    <!-- The SDK builds on ModApi alone; its tests run it on the real platform behind ModApi (SdkTestHost) -->
+    <ProjectReference Include="$(AdmgPlatformRoot)src/ADMG101.Modding/ADMG101.Modding.csproj" />
+    <!-- The plugin's mod.json, for the tests that stand its mod up without its code -->
+    <None Include="../../src/EmeraldExpansion.Sdk/mod.json" Link="emerald-expansion-sdk.mod.json" CopyToOutputDirectory="PreserveNewest" />
+    <!-- GameProfile: the tests find build 46's prepared assembly and ROM through its profile's development binding -->
+    <ProjectReference Include="$(AdmgPlatformRoot)src/ADMG101.HostContracts/ADMG101.HostContracts.csproj" />
+    <ProjectReference Include="$(AdmgRuntimeRoot)src/LibRecomp/LibRecomp.csproj" AdditionalProperties="IncludeSourceRevisionInInformationalVersion=false;EnableSourceLink=false" />
+    <ProjectReference Include="$(AdmgRuntimeRoot)src/AGBModern/AGBModern.csproj" AdditionalProperties="IncludeSourceRevisionInInformationalVersion=false;EnableSourceLink=false" />
+    <Using Include="LibRecomp.Guest" />
+    <Using Include="LibRecomp.Capabilities" />
+    <Using Include="Xunit" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="$(AdmgPlatformRoot)target-profiles/api-descriptors/*.json" Link="layouts/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <!-- Scripts assembled by a build's own pipeline (tools/sdk-scripts/make_script_fixture.sh), for the script builder's tests -->
+    <None Include="Fixtures/*.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <!-- The example mods and their scenario drivers are built first and scanned as files (ExampleModTests); they are not referenced. -->
+  <ItemGroup>
+    <ProjectReference Include="../../mods/emerald-expansion/sdk-examples/sdk-tour/SdkTour.csproj" ReferenceOutputAssembly="false" />
+    <ProjectReference Include="../../mods/emerald-expansion/sdk-examples/battle-journal/BattleJournal.csproj" ReferenceOutputAssembly="false" />
+    <ProjectReference Include="../../mods/emerald-expansion/sdk-examples/link-journal/LinkJournal.csproj" ReferenceOutputAssembly="false" />
+    <ProjectReference Include="../../mods/emerald-expansion/sdk-examples/link-cancel-check/LinkCancelCheck.csproj" ReferenceOutputAssembly="false" />
+    <ProjectReference Include="../../mods/emerald-expansion/sdk-examples/flag-milestones/FlagMilestones.csproj" ReferenceOutputAssembly="false" />
+    <ProjectReference Include="../../mods/emerald-expansion/sdk-examples/follower-pokemon-sdk/FollowerPokemonSdk.csproj" ReferenceOutputAssembly="false" />
+    <ProjectReference Include="../../mods/emerald-expansion/sdk-examples/failure-isolation/flag-conflict-a/FlagConflictA.csproj" ReferenceOutputAssembly="false" />
+    <ProjectReference Include="../../mods/emerald-expansion/sdk-examples/failure-isolation/flag-conflict-b/FlagConflictB.csproj" ReferenceOutputAssembly="false" />
+    <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute">
+      <_Parameter1>SdkExamples</_Parameter1>
+      <_Parameter2>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)../../mods/emerald-expansion/sdk-examples/'))</_Parameter2>
+    </AssemblyAttribute>
+    <!-- The ADMG-101 checkout the tests run on: its profiles and recipes -->
+    <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute">
+      <_Parameter1>AdmgPlatform</_Parameter1>
+      <_Parameter2>$(AdmgPlatformRoot)</_Parameter2>
+    </AssemblyAttribute>
+    <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute">
+      <_Parameter1>SdkExamplesConfiguration</_Parameter1>
+      <_Parameter2>$(Configuration)</_Parameter2>
+    </AssemblyAttribute>
+  </ItemGroup>
+</Project>

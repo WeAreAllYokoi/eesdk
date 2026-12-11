@@ -1,0 +1,15 @@
+{
+  "id": "my-mod",
+  "game_id": "emerald-expansion",
+  "display_name": "My Mod",
+  "version": "1.0.0",
+  "authors": ["You"],
+  "minimum_recomp_version": "0.1.0",
+  "short_description": "Logs every map you enter, with your lead Pokémon.",
+  "description": "A mod made from the Emerald Expansion SDK template.",
+  "dependencies": ["emerald-expansion-sdk:^0.2.0"],
+  "requires": {
+    "capabilities": ["sdk.events.map", "sdk.party", "sdk.data"]
+  },
+  "enabled_by_default": true
+}

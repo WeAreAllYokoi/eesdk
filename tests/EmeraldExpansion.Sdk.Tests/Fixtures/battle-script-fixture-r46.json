@@ -1,0 +1,13 @@
+{
+  "format": "admg101-sdk-script-fixture",
+  "formatVersion": 1,
+  "kind": "battle",
+  "gameId": "emerald-expansion-1.18.0-d3a8882-admg101-r46",
+  "treeCommit": null,
+  "sourceSha256": "b052ca7301c45bba2ae4e2c6116fabfc03964b148c1b9855bf628bcc49e7ae1a",
+  "base": 49283072,
+  "scripts": {
+    "battle:effect": 49283072
+  },
+  "bytes": "000b4000f42100009004052c2000092c0101441500332500f00233fbd428081b2600f002302f1b05d52808"
+}

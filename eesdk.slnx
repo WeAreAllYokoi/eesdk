@@ -1,0 +1,43 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/EmeraldExpansion.Sdk/EmeraldExpansion.Sdk.csproj" />
+    <Project Path="src/EmeraldExpansion.Sdk.Plugin/EmeraldExpansion.Sdk.Plugin.csproj" />
+  </Folder>
+  <Folder Name="/examples/">
+    <Project Path="mods/emerald-expansion/sdk-examples/asset-check-rival/AssetCheckRival.csproj" />
+    <Project Path="mods/emerald-expansion/sdk-examples/asset-check/AssetCheck.csproj" />
+    <Project Path="mods/emerald-expansion/sdk-examples/audio-check-broken/AudioCheckBroken.csproj" />
+    <Project Path="mods/emerald-expansion/sdk-examples/audio-check-rival/AudioCheckRival.csproj" />
+    <Project Path="mods/emerald-expansion/sdk-examples/audio-check/AudioCheck.csproj" />
+    <Project Path="mods/emerald-expansion/sdk-examples/battle-journal/BattleJournal.csproj" />
+    <Project Path="mods/emerald-expansion/sdk-examples/behaviour-check-broken/BehaviourCheckBroken.csproj" />
+    <Project Path="mods/emerald-expansion/sdk-examples/behaviour-check-rival/BehaviourCheckRival.csproj" />
+    <Project Path="mods/emerald-expansion/sdk-examples/behaviour-check-unsafe/BehaviourCheckUnsafe.csproj" />
+    <Project Path="mods/emerald-expansion/sdk-examples/behaviour-check/BehaviourCheck.csproj" />
+    <Project Path="mods/emerald-expansion/sdk-examples/failure-isolation/flag-conflict-a/FlagConflictA.csproj" />
+    <Project Path="mods/emerald-expansion/sdk-examples/failure-isolation/flag-conflict-b/FlagConflictB.csproj" />
+    <Project Path="mods/emerald-expansion/sdk-examples/flag-milestones/FlagMilestones.csproj" />
+    <Project Path="mods/emerald-expansion/sdk-examples/follower-pokemon-sdk/FollowerPokemonSdk.csproj" />
+    <Project Path="mods/emerald-expansion/sdk-examples/link-cancel-check/LinkCancelCheck.csproj" />
+    <Project Path="mods/emerald-expansion/sdk-examples/link-journal/LinkJournal.csproj" />
+    <Project Path="mods/emerald-expansion/sdk-examples/move-effect-check-broken/MoveEffectCheckBroken.csproj" />
+    <Project Path="mods/emerald-expansion/sdk-examples/move-effect-check/MoveEffectCheck.csproj" />
+    <Project Path="mods/emerald-expansion/sdk-examples/pass-check-broken/PassCheckBroken.csproj" />
+    <Project Path="mods/emerald-expansion/sdk-examples/pass-check/PassCheck.csproj" />
+    <Project Path="mods/emerald-expansion/sdk-examples/registry-check/RegistryCheck.csproj" />
+    <Project Path="mods/emerald-expansion/sdk-examples/script-check-broken/ScriptCheckBroken.csproj" />
+    <Project Path="mods/emerald-expansion/sdk-examples/script-check-lib/ScriptCheckLib.csproj" />
+    <Project Path="mods/emerald-expansion/sdk-examples/script-check/ScriptCheck.csproj" />
+    <Project Path="mods/emerald-expansion/sdk-examples/sdk-tour/SdkTour.csproj" />
+    <Project Path="mods/emerald-expansion/sdk-examples/ui-check-broken/UiCheckBroken.csproj" />
+    <Project Path="mods/emerald-expansion/sdk-examples/ui-check/UiCheck.csproj" />
+  </Folder>
+  <Folder Name="/tools/">
+    <Project Path="tools/sdk-docs/SdkDocs.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/EmeraldExpansion.Recipe38.Tests/EmeraldExpansion.Recipe38.Tests.csproj" />
+    <Project Path="tests/EmeraldExpansion.Sdk.SeveralGames.Tests/EmeraldExpansion.Sdk.SeveralGames.Tests.csproj" />
+    <Project Path="tests/EmeraldExpansion.Sdk.Tests/EmeraldExpansion.Sdk.Tests.csproj" />
+  </Folder>
+</Solution>
