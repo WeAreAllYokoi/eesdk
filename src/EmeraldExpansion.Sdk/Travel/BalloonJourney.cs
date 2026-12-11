@@ -65,6 +65,14 @@ public sealed class BalloonJourney : ITravelJourney
     private const uint BalloonPaletteTag = 0x7B10;
     private const int TopBytesPerFrame = 64 * 64 / 2;   // 2048 bytes (64 tiles)
     private const int LowerBytesPerFrame = 64 * 32 / 2; // 1024 bytes (32 tiles)
+    private const int TopSpriteWidthPx = 64;
+    private const int TopSpriteHeightPx = 64;
+    private const int LowerSpriteWidthPx = 64;
+    private const int LowerSpriteHeightPx = 32;
+    // The GBA screen (include/gba/defines.h, DISPLAY_WIDTH/DISPLAY_HEIGHT). Build 46's descriptor has no such
+    // constants, so the hardware values are used here rather than read through GameConstant.
+    private const int DisplayWidthPx = 240;
+    private const int DisplayHeightPx = 160;
     private const int MaxSprites = 64;
     private const int MaxCameraStepPx = 8;
     private const int StandOffsetPx = 20;
@@ -154,6 +162,8 @@ public sealed class BalloonJourney : ITravelJourney
                 context.Captain.Spot.X + BasketOffsetTilesX,
                 context.Captain.Spot.Y + BasketOffsetTilesY);
         }
+
+        UpdateBalloonVisibility(context, state, layout);
     }
 
     /// <inheritdoc/>
@@ -633,6 +643,10 @@ public sealed class BalloonJourney : ITravelJourney
 
     private bool TryPickAndSpawnBalloon(TravelJourneyContext context, RuntimeState state, SpriteLayout layout, int basketTileX, int basketTileY)
     {
+        // A tile marked by a balloon whose sprites the game has since cleared is put back first, so a failed spawn never
+        // leaves an invisible obstacle; a successful one marks it again below
+        RestoreBasketTile(context, state);
+
         // The art is picked once per balloon: kept while the balloon is parked (a battle or menu clears the sprites) and
         // through the trip, so the player arrives in the balloon they boarded
         if (!TryPickArt(state) || !TryDecodeArt(state.Art!, out var art, out var decoded))
@@ -680,6 +694,8 @@ public sealed class BalloonJourney : ITravelJourney
         state.BasketCenterX = bx;
         state.BasketBaseY = by;
 
+        MarkBasketTileSolid(context, state, basketTileX, basketTileY);
+
         EnableCoordOffset(context.Guest, layout, state.TopSpriteAddr);
         EnableCoordOffset(context.Guest, layout, state.MidBackSpriteAddr);
         EnableCoordOffset(context.Guest, layout, state.BasketFrontSpriteAddr);
@@ -688,6 +704,8 @@ public sealed class BalloonJourney : ITravelJourney
         RequestFrameCopy(context, layout, state.TopSpriteAddr, state.TopImagesAddr);
         RequestFrameCopy(context, layout, state.MidBackSpriteAddr, state.MidBackImagesAddr);
         RequestFrameCopy(context, layout, state.BasketFrontSpriteAddr, state.BasketFrontImagesAddr);
+
+        UpdateBalloonVisibility(context, state, layout);
         return true;
     }
 
@@ -705,6 +723,47 @@ public sealed class BalloonJourney : ITravelJourney
         WriteSpritePos(context.Guest, layout, state.TopSpriteAddr, x, baseY + TopSpriteOffsetY);
         WriteSpritePos(context.Guest, layout, state.MidBackSpriteAddr, x, baseY);
         WriteSpritePos(context.Guest, layout, state.BasketFrontSpriteAddr, x, baseY);
+        UpdateBalloonVisibility(context, state, layout);
+    }
+
+    // As the game does for object events (src/event_object_movement.c, UpdateObjectEventOffscreen): OAM y has 8 bits, so
+    // a sprite far below the screen would wrap around into view. Hide a balloon sprite while the whole of it is off screen.
+    private static void UpdateBalloonVisibility(TravelJourneyContext context, RuntimeState state, SpriteLayout layout)
+    {
+        int coordOffsetX = (short)context.Guest.Read16(context.Game.Symbols.Address("gSpriteCoordOffsetX"));
+        int coordOffsetY = (short)context.Guest.Read16(context.Game.Symbols.Address("gSpriteCoordOffsetY"));
+        UpdateSpriteVisibility(
+            context.Guest, layout, state.TopSpriteAddr, state.TopTemplateAddr,
+            TopSpriteWidthPx, TopSpriteHeightPx, coordOffsetX, coordOffsetY);
+        UpdateSpriteVisibility(
+            context.Guest, layout, state.MidBackSpriteAddr, state.MidBackTemplateAddr,
+            LowerSpriteWidthPx, LowerSpriteHeightPx, coordOffsetX, coordOffsetY);
+        UpdateSpriteVisibility(
+            context.Guest, layout, state.BasketFrontSpriteAddr, state.BasketFrontTemplateAddr,
+            LowerSpriteWidthPx, LowerSpriteHeightPx, coordOffsetX, coordOffsetY);
+    }
+
+    private static void UpdateSpriteVisibility(
+        GuestContext guest, SpriteLayout layout, uint spriteAddr, uint templateAddr, int width, int height, int coordOffsetX, int coordOffsetY)
+    {
+        if (!IsMine(guest, layout, spriteAddr, templateAddr))
+            return;
+
+        int x = (short)guest.Read16(spriteAddr + layout.SpriteX)
+            + (short)guest.Read16(spriteAddr + layout.SpriteX2)
+            + (sbyte)ReadBits(guest, spriteAddr, layout.SpriteCenterToCornerVecX);
+        int y = (short)guest.Read16(spriteAddr + layout.SpriteY)
+            + (short)guest.Read16(spriteAddr + layout.SpriteY2)
+            + (sbyte)ReadBits(guest, spriteAddr, layout.SpriteCenterToCornerVecY);
+        if (ReadBits(guest, spriteAddr, layout.SpriteCoordOffsetEnabled) != 0)
+        {
+            x += coordOffsetX;
+            y += coordOffsetY;
+        }
+
+        bool offScreen = x >= DisplayWidthPx + 16 || x + width < -16
+            || y >= DisplayHeightPx + 16 || y + height < -16;
+        WriteBits(guest, spriteAddr, layout.SpriteInvisible, offScreen ? 1u : 0u);
     }
 
     private static bool AreBalloonSpritesAlive(TravelJourneyContext context, RuntimeState state, SpriteLayout layout) =>
@@ -728,6 +787,60 @@ public sealed class BalloonJourney : ITravelJourney
 
         if (state.SpritePaletteAddr != 0)
             context.Game.Functions.Call(context.Guest, "FreeSpritePaletteByTag", BalloonPaletteTag);
+
+        RestoreBasketTile(context, state);
+    }
+
+    // The Union Room does the same for players drawn as sprites: make the basket's map-grid block impassable so the player
+    // and NPCs walk around the basket instead of through it (src/union_room_player_avatar.c, SpawnGroupMember)
+    private static void MarkBasketTileSolid(TravelJourneyContext context, RuntimeState state, int tileX, int tileY)
+    {
+        state.BasketTileMarked = true;
+        state.BasketTileX = tileX;
+        state.BasketTileY = tileY;
+        state.BasketTileMap = context.Game.Location.Map;
+
+        int mapOffset = GameConstant(context.Game, "MAP_OFFSET");
+        context.Game.Functions.Call(
+            context.Guest,
+            "MapGridSetMetatileImpassabilityAt",
+            (uint)(tileX + mapOffset),
+            (uint)(tileY + mapOffset),
+            1u);
+    }
+
+    // Gives a marked tile back its map's own collision value (the layout block at that cell); the map can be walked exactly
+    // as its layout says again. Once the map has changed the grid belongs to another map, so the tile is only forgotten.
+    private static void RestoreBasketTile(TravelJourneyContext context, RuntimeState state)
+    {
+        if (!state.BasketTileMarked)
+            return;
+
+        state.BasketTileMarked = false;
+        if (context.Game.Location.Map != state.BasketTileMap)
+            return;
+
+        int x = state.BasketTileX;
+        int y = state.BasketTileY;
+        var mapLayoutAccess = context.Game.Layout;
+        uint header = context.Game.Symbols.Address("gMapHeader");
+        uint mapLayout = mapLayoutAccess.Access("MapHeader", "mapLayout").ReadUInt(header);
+        int width = mapLayoutAccess.Access("MapLayout", "width").ReadInt(mapLayout);
+        int height = mapLayoutAccess.Access("MapLayout", "height").ReadInt(mapLayout);
+        if (x < 0 || y < 0 || x >= width || y >= height)
+            return;
+
+        uint blocks = mapLayoutAccess.Access("MapLayout", "map").ReadUInt(mapLayout);
+        ushort block = context.Guest.Read16(blocks + (uint)((y * width + x) * 2));
+        bool impassable = (block & GameConstant(context.Game, "MAPGRID_COLLISION_MASK")) != 0;
+
+        int mapOffset = GameConstant(context.Game, "MAP_OFFSET");
+        context.Game.Functions.Call(
+            context.Guest,
+            "MapGridSetMetatileImpassabilityAt",
+            (uint)(x + mapOffset),
+            (uint)(y + mapOffset),
+            impassable ? 1u : 0u);
     }
 
     private static void EnsureGuestBuffers(TravelJourneyContext context, RuntimeState state, DecodedArt art)
@@ -950,6 +1063,9 @@ public sealed class BalloonJourney : ITravelJourney
         return true;
     }
 
+    // Constants come from the running build's descriptor, as GameMaps reads them; none is compiled in
+    private static int GameConstant(ExpansionGame game, string name) => checked((int)game.Layout.Constant(name));
+
     private static bool IsMine(GuestContext guest, SpriteLayout layout, uint spriteAddr, uint templateAddr) =>
         spriteAddr != 0 && templateAddr != 0
         && IsSpriteInUse(guest, layout, spriteAddr)
@@ -1034,6 +1150,8 @@ public sealed class BalloonJourney : ITravelJourney
         public uint SpriteSubpriority { get; }
         public BitLocation SpriteInUse { get; }
         public BitLocation SpriteInvisible { get; }
+        public BitLocation SpriteCenterToCornerVecX { get; }
+        public BitLocation SpriteCenterToCornerVecY { get; }
         public uint SpriteCallback { get; }
         public BitLocation SpriteCoordOffsetEnabled { get; }
         public BitLocation SpriteSubspriteMode { get; }
@@ -1058,6 +1176,8 @@ public sealed class BalloonJourney : ITravelJourney
             SpriteSubpriority = (uint)sprite["subpriority"].Offset;
             SpriteInUse = BitLocation.From(sprite, "inUse");
             SpriteInvisible = BitLocation.From(sprite, "invisible");
+            SpriteCenterToCornerVecX = BitLocation.From(sprite, "centerToCornerVecX");
+            SpriteCenterToCornerVecY = BitLocation.From(sprite, "centerToCornerVecY");
             SpriteCallback = (uint)sprite["callback"].Offset;
             SpriteCoordOffsetEnabled = BitLocation.From(sprite, "coordOffsetEnabled");
             SpriteSubspriteMode = BitLocation.From(sprite, "subspriteMode");
@@ -1101,6 +1221,12 @@ public sealed class BalloonJourney : ITravelJourney
         public int PlayerStartY;
         public int BasketCenterX;
         public int BasketBaseY;
+
+        public bool BasketTileMarked;
+        public int BasketTileX;
+        public int BasketTileY;
+        public MapId BasketTileMap;
+
         public int StandX;
         public int SeatX;
         public int SeatY;

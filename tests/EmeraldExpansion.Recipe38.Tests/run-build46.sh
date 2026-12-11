@@ -81,7 +81,8 @@ for f in battle-mechanics/frostbite battle-mechanics/fog-battle-condition random
   battle-types/one-against-two-battles battle-types/two-against-one-battles slides/opening-battle-message slides/reaction-to-a-hit \
   slides/message-before-a-transformation slides/custom-slide-conditions nameboxes/npc-trainer-and-pokenav-variants \
   dynamic-ai/per-battle-move-scorer dynamic-ai/per-battle-switching-callback dynamic-ai/reset-temporary-ai-behavior \
-  start-menu/added-options ai-flags/add-an-ai-behavior custom-moves/two-turn-attacks custom-moves/semi-invulnerable-attack-phases new-game/extended-stores; do
+  start-menu/added-options ai-flags/add-an-ai-behavior custom-moves/two-turn-attacks custom-moves/semi-invulnerable-attack-phases new-game/extended-stores \
+  battle-records/recorder; do
   run "c_${f//\//_}" 600 "c-tests/$f" EE_R38_C_OUT="$C"
 done
 # Trainer AI with the smart-trainer, prediction, 2HKO, HP-aware and ace flags, per-trainer tuning and party scaling,

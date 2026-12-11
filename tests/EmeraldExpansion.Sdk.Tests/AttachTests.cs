@@ -153,7 +153,7 @@ public sealed class AttachTests
     public void ThePluginsManifestIsTheSdksModAtTheSdksVersion()
     {
         Assert.Equal("emerald-expansion-sdk", ExpansionSdk.ModId);
-        Assert.Equal(new ADMG101.ModApi.SemanticVersion(0, 2, 9), ExpansionSdk.Version);
+        Assert.Equal(new ADMG101.ModApi.SemanticVersion(0, 2, 11), ExpansionSdk.Version);
         var manifest = ModManifest.Parse(File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory, "emerald-expansion-sdk.mod.json")));
         Assert.Equal((ExpansionSdk.ModId, ExpansionSdk.ModGameId, ExpansionSdk.Version.ToString()), (manifest.Id, manifest.GameId, manifest.Version.ToString()));
         Assert.Empty(manifest.Dependencies);

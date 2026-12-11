@@ -7,7 +7,7 @@
   -->
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
-    <Version>0.2.9</Version>
+    <Version>0.2.11</Version>
     <PackageId>EmeraldExpansion.Sdk.Plugin</PackageId>
     <Authors>WeAreAllYokoi</Authors>
     <Description>The Emerald Expansion SDK as a game SDK plugin package, for ADMG-101 hosts that carry it.</Description>

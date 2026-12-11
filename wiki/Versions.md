@@ -27,7 +27,7 @@ its ROM SHA-1 matches the running ROM, and reads every address from the game the
 
 | Version | What it is | In `mod.json` |
 |---|---|---|
-| SDK 0.2.9 | The Emerald Expansion SDK, which the host provides as the built-in mod `emerald-expansion-sdk` | `"dependencies": ["emerald-expansion-sdk:^0.2.0"]` |
+| SDK 0.2.11 | The Emerald Expansion SDK, which the host provides as the built-in mod `emerald-expansion-sdk` | `"dependencies": ["emerald-expansion-sdk:^0.2.0"]` |
 | Host 0.1.0 | The native host, the version mods' runtime checks compare against | `"minimum_recomp_version": "0.1.0"`, and `recomp:>=0.1.0` as a capability |
 
 `^0.2.0` accepts SDK 0.2.x. While the SDK is 0.x, a release that doesn't break the API raises the patch version

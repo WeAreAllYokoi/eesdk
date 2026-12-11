@@ -39,6 +39,11 @@ so don't edit them by hand: run its `generate` command.
 - [GameAudio.cs](Audio/GameAudio.md)
 - [GameSounds.cs](Audio/GameSounds.md)
 
+### Battles/
+
+- [BattleRecords.cs](Battles/BattleRecords.md)
+- ShowdownLog.cs: no public API
+
 ### Behaviours/
 
 - [BattlerState.cs](Behaviours/BattlerState.md)
@@ -323,6 +328,7 @@ so don't edit them by hand: run its `generate` command.
 - [LiveMemory.cs](World/LiveMemory.md)
 - [Location.cs](World/Location.md)
 - [MapHeader.cs](World/MapHeader.md)
+- MapSectionNames.cs: no public API
 - [ObjectEvents.cs](World/ObjectEvents.md)
 - [Party.cs](World/Party.md)
 - [PartyMon.cs](World/PartyMon.md)

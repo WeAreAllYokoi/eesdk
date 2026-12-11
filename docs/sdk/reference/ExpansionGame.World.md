@@ -142,3 +142,16 @@ First arrivals in each map section, raised once per save when the field is idle 
 [`GameArrivals.FirstArrival`](World/Arrivals.md#gamearrivalsfirstarrival) checks what it needs.
 
 Read-only.
+
+### `ExpansionGame.BattleRecords`
+
+```csharp
+public GameBattleRecords BattleRecords { get; }
+```
+
+Battle records for a game server, of the kinds it records or any battle a
+[`GameBattleRecords.Request`](Battles/BattleRecords.md#gamebattlerecordsrequest) accepts
+([`GameBattleRecords`](Battles/BattleRecords.md#gamebattlerecords)). Getting it checks what records need; nothing is
+recorded when no server attached the battle-records service.
+
+Read-only.

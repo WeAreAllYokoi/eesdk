@@ -15,7 +15,7 @@
     <AdmgRepositoryPropsImported>true</AdmgRepositoryPropsImported>
     <!-- The contract packages' exact versions. The tests also build the platform checkout's own ModApi, so
          Directory.Build.targets stops them unless the checkout declares the same ModApi version. -->
-    <AdmgModApiVersion>0.1.10</AdmgModApiVersion>
+    <AdmgModApiVersion>0.1.11</AdmgModApiVersion>
     <AdmgGen3Version>0.2.0</AdmgGen3Version>
     <!-- Packages restore here, not into the machine-wide cache, which can hold copies of ModApi and Gen3 packed
          locally: a local copy under a published version would be used instead of the feed's. TreatAsLocalProperty above

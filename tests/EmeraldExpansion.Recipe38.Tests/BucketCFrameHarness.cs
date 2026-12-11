@@ -55,6 +55,7 @@ public sealed partial class NativePolicyTests
             "regions/safe-regional-context" => VerifyRegionalContext(game, binding, context, output),
             "new-game/extended-stores" => VerifyNewGameClearsExtendedStores(game, binding, context, output),
             _ when BattleScriptingFeatures.Contains(feature) => VerifyBattleScripting(game, other, binding, context, output, feature),
+            "battle-records/recorder" => VerifyBattleRecords(game, binding, context, output),
             _ => throw new InvalidOperationException("No feature test for " + feature),
         };
         File.WriteAllText(Path.Combine(output, feature.Replace('/', '_') + ".json"), JsonSerializer.Serialize(new { status = "PASS", feature, result },

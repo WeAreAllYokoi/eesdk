@@ -1,5 +1,4 @@
 using System.Collections.Frozen;
-using System.Globalization;
 using System.Runtime.ExceptionServices;
 using ADMG101.ModApi.Descriptors;
 using EmeraldExpansion.Sdk.Layout;
@@ -370,32 +369,5 @@ public sealed class GameArrivals
         _game.SaveData.Set(SaveKey, updated);
     }
 
-    private string MapSectionName(int mapSection)
-    {
-        if (_game.Layout.Ids.Tables.TryGetValue("mapSections", out var table) && table.NameOf(mapSection) is { } tableName)
-        {
-            return tableName;
-        }
-
-        _sectionNames ??= BuildSectionNames();
-        return _sectionNames.TryGetValue(mapSection, out string? name)
-            ? name
-            : mapSection.ToString(CultureInfo.InvariantCulture);
-    }
-
-    private FrozenDictionary<int, string> BuildSectionNames()
-    {
-        var names = new Dictionary<int, string>();
-        foreach (var (key, value) in _game.Layout.Constants)
-        {
-            if (key.StartsWith("MAPSEC_", StringComparison.Ordinal)
-                && key != "MAPSEC_COUNT"
-                && value >= int.MinValue && value <= int.MaxValue)
-            {
-                names.TryAdd((int)value, key);
-            }
-        }
-
-        return names.ToFrozenDictionary();
-    }
+    private string MapSectionName(int mapSection) => MapSectionNames.Name(_game.Layout, mapSection, ref _sectionNames);
 }

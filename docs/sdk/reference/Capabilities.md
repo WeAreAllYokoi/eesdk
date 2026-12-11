@@ -176,6 +176,41 @@ and `BATTLE_TYPE_TRAINER`.
 
 Read-only.
 
+### `Capabilities.BattleRecords`
+
+```csharp
+public const string BattleRecords = "sdk.battle-records"
+```
+
+Battle records for a game server ([`GameBattleRecords`](Battles/BattleRecords.md#gamebattlerecords)): every trainer's
+party, every turn and the outcome, handed to the server's battle-records service. It needs the battle events
+(`sdk.events.battle`), the party and the data tables (`sdk.party`, `sdk.data`), the link (`sdk.link`), and:
+
+- functions `CB2_InitBattleInternal`, `ReturnFromBattleToOverworld`, `SetActionsAndBattlersTurnOrder`,
+  `HandleEndTurn_FinishBattle`, `GetBattlerTrainer(u8)->u8` and `IsLinkMaster()->u8`.
+- symbols `gBattleTurnCounter`, `gBattleWeather`, `gChosenActionByBattler`, `gChosenMoveByBattler`,
+  `gBattlerByTurnOrder`, `gBattleStruct`, `gBattleMons`, `gBattlersCount`, `gBattlerPartyIndexes`, `gBattleOutcome`,
+  `gTrainerBattleParameter`, `gPartnerTrainerId`, `gMapHeader`, `gBattleTypeFlags` and `gMain`.
+- struct members `Main.inBattle`, `MapHeader.regionMapSectionId`, `BattleStruct.moveTarget`,
+  `BattleStruct.monToSwitchIntoId`, `BattleStruct.chosenMovePositions`, `BattlePokemon.species`,
+  `BattlePokemon.level`, `BattlePokemon.ability`, `BattlePokemon.hp`, `BattlePokemon.maxHP`,
+  `BattlePokemon.status1`, `BattlePokemon.statStages`, `_TrainerBattleParameter.opponentA` and
+  `_TrainerBattleParameter.opponentB`.
+- constants `B_ACTION_USE_MOVE`, `BATTLE_TYPE_LINK`, `BATTLE_TYPE_TRAINER`, `BATTLE_TYPE_INGAME_PARTNER`,
+  `B_TRAINER_PARTNER` and `B_TRAINER_OPPONENT_B`.
+
+A layout's `TRAINER_PARTNER_*` constants name a partner trainer, whose id is `MAX_TRAINERS_COUNT + partner` and so has no
+trainer-table entry; none of them is required, and an id without one falls back to the trainer table, then the added
+trainer's content key, then the number.
+
+A link battle's parent is decided at the first turn boundary: the recorder calls `IsLinkMaster`, whose link state already
+exists then, and reads the layout's `BATTLE_TYPE_IS_MASTER` bit when the layout has it (battle init sets that flag after
+`BattleStarted`). `IsLinkMaster` is required so no layout without either path can pass the check and then drop every link
+battle; the flag path stays for layouts that carry the bit. `B_WEATHER_*` names are used when
+the layout has them, for the turn's weather name, and are not required.
+
+Read-only.
+
 ### `Capabilities.EventsPokemonFainted`
 
 ```csharp

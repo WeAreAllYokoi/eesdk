@@ -74,7 +74,7 @@ Read-only.
 public static SemanticVersion Version { get; }
 ```
 
-The SDK's version, which is also its built-in mod's version: 0.2.9. Mods depend on it through `Dependency`.
+The SDK's version, which is also its built-in mod's version: 0.2.11. Mods depend on it through `Dependency`.
 
 Read-only.
 

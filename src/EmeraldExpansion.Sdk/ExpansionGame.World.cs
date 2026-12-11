@@ -1,4 +1,5 @@
 using ADMG101.GameState;
+using EmeraldExpansion.Sdk.Battles;
 using EmeraldExpansion.Sdk.World;
 
 namespace EmeraldExpansion.Sdk;
@@ -108,6 +109,15 @@ public sealed partial class ExpansionGame
     /// run. Getting it checks nothing; subscribing to <see cref="GameArrivals.FirstArrival"/> checks what it needs.
     /// </summary>
     public GameArrivals Arrivals => CreateOnce(ref _arrivals, () => new GameArrivals(this));
+
+    private GameBattleRecords? _battleRecords;
+
+    /// <summary>
+    /// Battle records for a game server: the server's own kinds, or any battle <see cref="GameBattleRecords.Request"/>
+    /// accepts. Getting it checks what it needs; nothing is recorded when no server attached the service, as a
+    /// single-player host never does.
+    /// </summary>
+    public GameBattleRecords BattleRecords => CreateOnce(ref _battleRecords, () => new GameBattleRecords(this));
 
     private T World<T>(Func<T> create)
     {

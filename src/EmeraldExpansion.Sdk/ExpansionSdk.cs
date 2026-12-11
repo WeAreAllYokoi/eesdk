@@ -1,7 +1,10 @@
 using System.Runtime.CompilerServices;
+using EmeraldExpansion.Sdk.Battles;
 using EmeraldExpansion.Sdk.Data;
 using EmeraldExpansion.Sdk.Layout;
 using ADMG101.ModApi.Presentation;
+using ADMG101.ModApi.Plugins;
+using ADMG101.ModApi.Servers;
 
 namespace EmeraldExpansion.Sdk;
 
@@ -43,7 +46,7 @@ public static class ExpansionSdk
     private static string? s_romSha1;
 
     /// <summary>The SDK's version, which is also its built-in mod's. Mods depend on it through <see cref="Dependency"/>.</summary>
-    public static SemanticVersion Version { get; } = new(0, 2, 9);
+    public static SemanticVersion Version { get; } = new(0, 2, 11);
 
     /// <summary>The game ids of the builds whose API descriptor the platform carries (facts, not a support list).</summary>
     public static IReadOnlyList<string> DescribedGameIds => SdkLayout.EmbeddedGameIds;
@@ -205,6 +208,29 @@ public static class ExpansionSdk
         }
     }
 
+    /// <summary>
+    /// Provides the game server's way to hand its battle-records service to the SDK
+    /// (<see cref="IServerBattleRecordsUser"/>) and starts recording, from the SDK's own mod. The SDK's plugin calls this as
+    /// the relocations freeze; on a build that lacks what records need (<see cref="Capabilities.BattleRecords"/>) it provides
+    /// nothing and says why.
+    /// </summary>
+    /// <returns>Null when it started recording; otherwise why it didn't.</returns>
+    /// <exception cref="ArgumentException"><paramref name="sdkMod"/> is not the SDK's built-in mod.</exception>
+    internal static string? ProvideBattleRecords(Mod sdkMod)
+    {
+        var game = SdkGame(sdkMod, "battle records");
+        try
+        {
+            _ = game.BattleRecords;
+            sdkMod.Provide<IServerBattleRecordsUser>(BattleRecordsHub.Instance);
+            return null;
+        }
+        catch (Exception error) when (error is InvalidOperationException or NotSupportedException or KeyNotFoundException or ArgumentOutOfRangeException)
+        {
+            return error.Message;
+        }
+    }
+
     // The SDK's built-in mod's game, attached once
     private static ExpansionGame SdkGame(Mod sdkMod, string what)
     {
@@ -332,5 +358,6 @@ public static class ExpansionSdk
         Bind(null, null);
         Attached.Clear();
         Travel.TravelServiceHub.ResetForTests();
+        BattleRecordsHub.ResetForTests();
     }
 }

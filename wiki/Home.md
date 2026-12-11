@@ -2,7 +2,7 @@ The SDK is how a mod for Pokémon Emerald Expansion on ADMG-101 reaches the game
 its features, by name. A mod is a .NET assembly the game loads as it starts. It holds no game code and no ROM data, so it
 runs on any player's copy of the build.
 
-This documentation is for SDK 0.2.9 on Emerald Expansion build 46. See [versions](Versions).
+This documentation is for SDK 0.2.11 on Emerald Expansion build 46. See [versions](Versions).
 
 ## Start here
 

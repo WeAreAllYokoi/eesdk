@@ -74,6 +74,7 @@ internal static class FakeAccessors
 
         Memory.Poke<uint>(SaveBlock1Pointer) = saveBlocks ? SaveBlock1 : 0;
         Memory.Poke<byte>(InBattleByte) = 0;
+        Memory.Poke<byte>(FakeGame.LinkMaster) = 0;
     }
 
     public static void SetSaveBlocks(bool present) => Memory.Poke<uint>(SaveBlock1Pointer) = present ? SaveBlock1 : 0;

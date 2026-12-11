@@ -1,3 +1,4 @@
+using EmeraldExpansion.Sdk.Battles;
 using EmeraldExpansion.Sdk.Data;
 
 namespace EmeraldExpansion.Sdk;
@@ -25,6 +26,9 @@ public static class Capabilities
 
     /// <summary>Link battles started from the overworld (<see cref="IGameLinkBattles"/>), which a game server runs between its players.</summary>
     public const string LinkBattles = "sdk.link-battles";
+
+    /// <summary>Battle records for a game server (<see cref="GameBattleRecords"/>).</summary>
+    public const string BattleRecords = "sdk.battle-records";
 
     /// <summary>Checked flag and var access through the game's accessors (<see cref="ExpansionGame.Flags"/>, <see cref="ExpansionGame.Vars"/>).</summary>
     public const string Flags = "sdk.flags";
@@ -176,6 +180,23 @@ public static class Capabilities
             symbols: ["gMain", "gBattleTypeFlags", "gMapHeader"],
             fields: ["Main.inBattle", "MapHeader.regionMapSectionId"],
             constants: ["BATTLE_TYPE_LINK", "BATTLE_TYPE_TRAINER"])),
+        new(BattleRecords, "battle records for a game server", Requirements.Create(
+            // A link battle's parent is decided at the first turn boundary by IsLinkMaster, whose link state is already
+            // known then, or by the layout's BATTLE_TYPE_IS_MASTER flag when it has one (battle init sets that flag after
+            // BattleStarted); IsLinkMaster is required so no build silently drops link battles
+            functions: ["CB2_InitBattleInternal", "ReturnFromBattleToOverworld", "SetActionsAndBattlersTurnOrder",
+                "HandleEndTurn_FinishBattle", "GetBattlerTrainer(u8)->u8", "IsLinkMaster()->u8"],
+            symbols: ["gBattleTurnCounter", "gBattleWeather", "gChosenActionByBattler", "gChosenMoveByBattler", "gBattlerByTurnOrder",
+                "gBattleStruct", "gBattleMons", "gBattlersCount", "gBattlerPartyIndexes", "gBattleOutcome", "gTrainerBattleParameter",
+                "gPartnerTrainerId", "gMapHeader", "gBattleTypeFlags", "gMain"],
+            fields: ["Main.inBattle", "MapHeader.regionMapSectionId",
+                "BattleStruct.moveTarget", "BattleStruct.monToSwitchIntoId", "BattleStruct.chosenMovePositions",
+                "BattlePokemon.species", "BattlePokemon.level", "BattlePokemon.ability", "BattlePokemon.hp",
+                "BattlePokemon.maxHP", "BattlePokemon.status1", "BattlePokemon.statStages",
+                "_TrainerBattleParameter.opponentA", "_TrainerBattleParameter.opponentB"],
+            constants: ["B_ACTION_USE_MOVE", "BATTLE_TYPE_LINK", "BATTLE_TYPE_TRAINER", "BATTLE_TYPE_INGAME_PARTNER",
+                "B_TRAINER_PARTNER", "B_TRAINER_OPPONENT_B"],
+            capabilities: [EventsBattle, Party, Data, Link])),
         new(EventsPokemonFainted, "the PokemonFainted event", Requirements.Create(
             functions: ["BattleMainCB2"],
             capabilities: [Party, EventsBattle])),

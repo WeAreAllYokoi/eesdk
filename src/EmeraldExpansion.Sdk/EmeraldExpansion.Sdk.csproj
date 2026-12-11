@@ -11,7 +11,7 @@
     <Nullable>enable</Nullable>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
-    <Version>0.2.9</Version>
+    <Version>0.2.11</Version>
     <RootNamespace>EmeraldExpansion.Sdk</RootNamespace>
     <!-- The reference package mods compile against (release.yml publishes it); hosts load the plugin package -->
     <PackageId>EmeraldExpansion.Sdk</PackageId>

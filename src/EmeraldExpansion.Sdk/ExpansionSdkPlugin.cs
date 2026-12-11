@@ -28,7 +28,7 @@ public sealed class ExpansionSdkPlugin : IGamePlugin
     public string GameId => ExpansionSdk.ModGameId;
 
     /// <summary>The ModApi version the SDK is built against.</summary>
-    public SemanticVersion ApiVersion { get; } = new(0, 1, 9);
+    public SemanticVersion ApiVersion { get; } = new(0, 1, 11);
 
     /// <inheritdoc/>
     /// <exception cref="InvalidDataException">The build's carried descriptor is malformed; nothing was registered.</exception>
@@ -122,6 +122,11 @@ public sealed class ExpansionSdkPlugin : IGamePlugin
         if (ExpansionSdk.ProvideLinkBattles(context.Mod) is { } noBattles)
         {
             context.Warn($"Link battles: the Emerald Expansion SDK can't start a battle from the overworld on this build: {noBattles}");
+        }
+
+        if (ExpansionSdk.ProvideBattleRecords(context.Mod) is { } noRecords)
+        {
+            context.Warn($"Battle records: the Emerald Expansion SDK can't record battles for a game server on this build: {noRecords}");
         }
         context.Mod.ProvidePlatform<IConflictSource>(new MapConflictSource());
         context.Mod.Provide<IPictureEffectSource>(TravelServiceHub.Instance);

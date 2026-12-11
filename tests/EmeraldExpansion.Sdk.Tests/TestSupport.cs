@@ -161,6 +161,9 @@ internal static class FakeGame
     public const uint TimeOfDay = 0x02020224;
     public const uint BattlersCount = 0x02020228;
 
+    // What the fake game's IsLinkMaster returns; build 46 decides it in battle init, so a test sets it at the boundary
+    public const uint LinkMaster = 0x02020230;
+
     private static readonly Lazy<SyntheticGame> Shared = new(Build);
 
     public static SyntheticGame Game => Shared.Value;
@@ -223,6 +226,10 @@ internal static class FakeGame
         var bodies = new Dictionary<string, string>
         {
             ["Overworld_SendKeysToLinkIsRunning"] = "ctx.R0 = 0;",
+            ["IsLinkMaster"] = $"ctx.R0 = Memory.Read8(0x{LinkMaster:X8}u);",
+            // The real GetBattlerTrainer (src/battle_controllers.c) maps battlers to the four parties from gBattleTypeFlags;
+            // these tests use singles and doubles, where the even battlers are the player's and the odd ones the opponents'
+            ["GetBattlerTrainer"] = "ctx.R0 = ctx.R0 & 1;",
             ["ScriptContext_IsEnabled"] = $"ctx.R0 = Memory.Read8(0x{ScriptFlag:X8}u);",
             ["ArePlayerFieldControlsLocked"] = $"ctx.R0 = Memory.Read8(0x{LockFlag:X8}u);",
             ["Probe"] = """

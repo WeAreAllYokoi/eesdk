@@ -9,8 +9,10 @@ namespace EmeraldExpansion.SdkExamples.FlagMilestones;
 /// next moment the field is idle, through the game's own <c>FlagSet</c>, and logs the change the game reports. When you
 /// continue a save it logs whether the flag is already set, which shows that it was saved.
 /// <para>
-/// ADMG sets aside no save space for mods: the flag is in the GBA save, and a future build may give it a use. See the SDK's
-/// <c>FlagVarRules.FreeCaution</c>.
+/// The flag is in the GBA save, where ADMG sets aside no space for mods: reserving it keeps other mods that reserve
+/// off it, but a future build may give it a use. See the SDK's <c>FlagVarRules.FreeCaution</c>. A mod that only needs
+/// data of its own can keep it in <c>Game.SaveData</c> instead, on a build whose game has a native save (elsewhere it
+/// throws <c>NotSupportedException</c>): named blocks, private to the mod, that commit with the game's next save.
 /// </para>
 /// <para>
 /// Every line starts with what happened, followed by <c>key=value</c> pairs. The SDK verification reads them from the mod log,
